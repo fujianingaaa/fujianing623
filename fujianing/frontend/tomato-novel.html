@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>番茄小编 · AI 阅读助手</title>
+<style>
+/* fjn 番茄小说主题样式，以 cr_ 前缀（用户最新规则） */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  background: linear-gradient(160deg, #fff5f5 0%, #ffe8e8 40%, #ffd4d4 100%);
+  min-height: 100vh;
+  color: #2a2a2a;
+}
+
+/* fjn 顶部导航 */
+.cr_header {
+  background: linear-gradient(135deg, #E02020 0%, #ff4757 100%);
+  padding: 18px 24px;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(224, 32, 32, 0.25);
+  position: sticky; top: 0; z-index: 50;
+}
+.cr_header_inner { max-width: 820px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+.cr_logo {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: #fff; display: grid; place-items: center;
+  font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.cr_header_text h1 { font-size: 20px; font-weight: 700; letter-spacing: .5px; }
+.cr_header_text p { font-size: 12px; opacity: .85; margin-top: 2px; }
+.cr_back {
+  margin-left: auto; font-size: 13px; color: #fff; text-decoration: none;
+  background: rgba(255,255,255,.18); padding: 6px 14px; border-radius: 999px;
+  transition: background .2s;
+}
+.cr_back:hover { background: rgba(255,255,255,.32); }
+
+/* fjn 主容器 */
+.cr_container { max-width: 820px; margin: 0 auto; padding: 20px 16px 140px; }
+
+/* fjn 模式切换 */
+.cr_mode_bar {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  margin-bottom: 16px;
+}
+.cr_mode_btn {
+  border: 2px solid transparent; background: #fff; border-radius: 12px;
+  padding: 14px 8px; cursor: pointer; text-align: center;
+  font-size: 13px; font-weight: 600; transition: all .2s;
+  box-shadow: 0 2px 8px rgba(224,32,32,.08);
+  color: #555;
+}
+.cr_mode_btn .cr_emoji { font-size: 22px; display: block; margin-bottom: 4px; }
+.cr_mode_btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(224,32,32,.18); }
+.cr_mode_btn.cr_active {
+  background: linear-gradient(135deg, #E02020, #ff4757);
+  color: #fff; border-color: #E02020;
+  box-shadow: 0 4px 14px rgba(224,32,32,.4);
+}
+
+/* fjn 聊天区域 */
+.cr_chat_box {
+  background: #fff; border-radius: 18px; padding: 20px 16px;
+  min-height: 400px; max-height: 560px; overflow-y: auto;
+  box-shadow: 0 4px 24px rgba(224,32,32,.08);
+  border: 1px solid #ffe0e0;
+}
+
+/* fjn 气泡 */
+.cr_msg { display: flex; gap: 10px; margin-bottom: 16px; animation: crSlide .25s ease; }
+@keyframes crSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.cr_msg.cr_user { flex-direction: row-reverse; }
+.cr_avatar {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 18px;
+}
+.cr_msg:not(.cr_user) .cr_avatar { background: linear-gradient(135deg,#E02020,#ff4757); color: #fff; }
+.cr_msg.cr_user .cr_avatar { background: #f0f0f0; color: #888; }
+
+.cr_bubble {
+  max-width: 75%; padding: 12px 16px; border-radius: 16px;
+  line-height: 1.7; font-size: 14px; white-space: pre-wrap; word-break: break-word;
+}
+.cr_msg:not(.cr_user) .cr_bubble {
+  background: #fafafa; color: #2a2a2a;
+  border-top-left-radius: 4px; border: 1px solid #f0f0f0;
+}
+.cr_msg.cr_user .cr_bubble {
+  background: linear-gradient(135deg,#E02020,#ff4757);
+  color: #fff; border-top-right-radius: 4px;
+}
+.cr_bubble b, .cr_bubble strong { color: #E02020; }
+.cr_msg.cr_user .cr_bubble b, .cr_msg.cr_user .cr_bubble strong { color: #fff; }
+.cr_bubble code {
+  background: #fff0f0; color: #E02020; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace;
+}
+
+/* fjn loading */
+.cr_typing { display: flex; gap: 4px; }
+.cr_typing span {
+  width: 8px; height: 8px; border-radius: 50%; background: #ccc;
+  animation: crBounce 1.4s infinite ease-in-out;
+}
+.cr_typing span:nth-child(2) { animation-delay: .2s; }
+.cr_typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes crBounce {
+  0%, 80%, 100% { transform: scale(.6); opacity: .4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* fjn 快捷示例 */
+.cr_examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cr_example_chip {
+  background: #fff; border: 1px solid #ffd0d0; color: #E02020;
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+  transition: all .15s;
+}
+.cr_example_chip:hover { background: #E02020; color: #fff; border-color: #E02020; }
+
+/* fjn 输入区（固定底部） */
+.cr_input_wrap {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.95); backdrop-filter: blur(10px);
+  border-top: 1px solid #f0f0f0;
+}
+.cr_input_inner {
+  max-width: 820px; margin: 0 auto; display: flex; gap: 10px; align-items: flex-end;
+}
+.cr_input {
+  flex: 1; border: 2px solid #f0f0f0; border-radius: 16px;
+  padding: 12px 16px; font-size: 14px; font-family: inherit;
+  resize: none; min-height: 48px; max-height: 140px; outline: none;
+  transition: border-color .2s;
+}
+.cr_input:focus { border-color: #E02020; }
+.cr_send {
+  background: linear-gradient(135deg, #E02020, #ff4757);
+  color: #fff; border: none; border-radius: 16px;
+  padding: 0 22px; height: 48px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all .2s;
+}
+.cr_send:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(224,32,32,.35); }
+.cr_send:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+.cr_clear {
+  background: transparent; border: 1px solid #ddd; color: #888;
+  padding: 6px 14px; border-radius: 999px; font-size: 12px;
+  cursor: pointer; margin-left: 10px;
+}
+.cr_clear:hover { border-color: #E02020; color: #E02020; }
+
+/* fjn 响应式 */
+@media (max-width: 480px) {
+  .cr_header_text h1 { font-size: 17px; }
+  .cr_mode_btn { font-size: 11.5px; padding: 10px 4px; }
+  .cr_mode_btn .cr_emoji { font-size: 18px; }
+  .cr_container { padding: 12px 12px 140px; }
+}
+</style>
+</head>
+<body>
+<div class="cr_header">
+  <div class="cr_header_inner">
+    <div class="cr_logo">🍅</div>
+    <div class="cr_header_text">
+      <h1>番茄小编 · AI 阅读助手</h1>
+      <p>付佳宁 · LLM 应用设计实验</p>
+    </div>
+    <a class="cr_back" href="index.html">← 首页</a>
+  </div>
+</div>
+
+<div class="cr_container">
+  <!-- fjn 模式切换 -->
+  <div class="cr_mode_bar" id="cr_modeBar">
+    <button class="cr_mode_btn cr_active" data-mode="recommend">
+      <span class="cr_emoji">🎯</span>智能推荐
+    </button>
+    <button class="cr_mode_btn" data-mode="summary">
+      <span class="cr_emoji">📝</span>简介生成
+    </button>
+    <button class="cr_mode_btn" data-mode="continue">
+      <span class="cr_emoji">✍️</span>章节续写
+    </button>
+    <button class="cr_mode_btn" data-mode="roleplay">
+      <span class="cr_emoji">🎭</span>角色对话
+    </button>
+  </div>
+
+  <!-- fjn 聊天框 -->
+  <div class="cr_chat_box" id="crChatBox">
+    <!-- fjn 欢迎语 -->
+    <div class="cr_msg">
+      <div class="cr_avatar">🍅</div>
+      <div class="cr_bubble">
+        <b>哈喽！我是番茄小编 🍅</b>
+        <br>选上面的模式，告诉我你的需求：
+        <br>🎯 <b>推荐</b>：给我口味，我帮你找对味的番茄爆款
+        <br>📝 <b>简介</b>：给个书名，我生成吸睛文案
+        <br>✍️ <b>续写</b>：贴一段开头，我接着写下去
+        <br>🎭 <b>角色</b>：指定角色，我代入说话
+      </div>
+    </div>
+  </div>
+
+  <!-- fjn 快捷示例 -->
+  <div class="cr_examples" id="crExamples">
+    <div class="cr_example_chip" data-prompt="我喜欢重生+玄幻+逆袭爽文，番茄上有什么推荐？">🔁 重生玄幻推荐</div>
+    <div class="cr_example_chip" data-prompt="生成《诡秘之主》的番茄风简介，要够勾人">📖 诡秘之主简介</div>
+    <div class="cr_example_chip" data-prompt="续写：少年看着眼前破碎的玉佩，一股古老的力量在体内觉醒...">✍️ 觉醒开头续写</div>
+    <div class="cr_example_chip" data-prompt="我是斗罗大陆的唐三，和我打个招呼吧">🎭 唐三角色对话</div>
+  </div>
+</div>
+
+<!-- fjn 输入区 -->
+<div class="cr_input_wrap">
+  <div class="cr_input_inner">
+    <textarea class="cr_input" id="crInput" placeholder="和番茄小编聊聊吧...（Enter 发送，Shift+Enter 换行）" rows="1"></textarea>
+    <button class="cr_send" id="crSendBtn">发送</button>
+    <button class="cr_clear" id="crClearBtn">清空</button>
+  </div>
+</div>
+
+<script>
+/* fjn 番茄小说 AI 助手前端逻辑 */
+var crMode = 'recommend';          // 当前模式
+var crHistory = [];                // 多轮对话历史（{role, content}）
+var crIsSending = false;            // 是否正在请求
+
+/* fjn 服务器地址：本地开发用 localhost:8623，GitHub Pages 上需要部署后端 */
+var crApiBase = 'http://localhost:8623';
+
+/* ========== fjn 模式切换 ========== */
+document.querySelectorAll('#cr_modeBar .cr_mode_btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('#cr_modeBar .cr_mode_btn').forEach(function (b) { b.classList.remove('cr_active'); });
+    btn.classList.add('cr_active');
+    crMode = btn.dataset.mode;
+    crPushMsg('user', '【切换模式】' + btn.innerText.trim());
+    crPushMsg('assistant', '好嘞！当前模式：' + btn.innerText.trim() + '。快告诉我你想干啥～');
+  });
+});
+
+/* ========== fjn 快捷示例 ========== */
+document.querySelectorAll('#crExamples .cr_example_chip').forEach(function (chip) {
+  chip.addEventListener('click', function () {
+    document.getElementById('crInput').value = chip.dataset.prompt;
+    crAutoResize();
+  });
+});
+
+/* ========== fjn 发送 ========== */
+document.getElementById('crSendBtn').addEventListener('click', crSend);
+document.getElementById('crInput').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); crSend(); }
+});
+document.getElementById('crClearBtn').addEventListener('click', function () {
+  crHistory = [];
+  document.getElementById('crChatBox').innerHTML = '';
+  crPushMsg('assistant', '已清空对话历史，我们重新开始吧～');
+});
+
+/* ========== fjn 自动调整输入框高度 ========== */
+document.getElementById('crInput').addEventListener('input', crAutoResize);
+function crAutoResize() {
+  var ta = document.getElementById('crInput');
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight, 140) + 'px';
+}
+
+/* ========== fjn 发送主函数 ========== */
+async function crSend() {
+  if (crIsSending) return;
+  var crInput = document.getElementById('crInput');
+  var crText = crInput.value.trim();
+  if (!crText) return;
+
+  crPushMsg('user', crText);
+  crHistory.push({ role: 'user', content: crText });
+  crInput.value = '';
+  crAutoResize();
+  crIsSending = true;
+  document.getElementById('crSendBtn').disabled = true;
+
+  // fjn 显示 typing
+  var crTypingEl = crPushMsg('assistant', '');
+  crTypingEl.querySelector('.cr_bubble').innerHTML = '<div class="cr_typing"><span></span><span></span><span></span></div>';
+
+  try {
+    var crResp = await fetch(crApiBase + '/api/tomato/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: crHistory.slice(-15), mode: crMode }),
+      signal: AbortSignal.timeout(120000)
+    });
+    var crJson = await crResp.json();
+    // fjn 移除 typing，显示真实回复
+    document.getElementById('crChatBox').removeChild(crTypingEl);
+    if (crJson.code === 0) {
+      crHistory.push({ role: 'assistant', content: crJson.data.reply });
+      crPushMsg('assistant', crJson.data.reply);
+    } else {
+      crPushMsg('assistant', '❌ ' + (crJson.msg || '请求失败'));
+    }
+  } catch (crErr) {
+    document.getElementById('crChatBox').removeChild(crTypingEl);
+    console.error('请求失败：', crErr);
+    var crHint = crErr.name === 'AbortError' ? 'AI 响应超时，请稍后再试' :
+                 crErr.message && crErr.message.indexOf('fetch') !== -1 ? '后端未启动！请先在 fujianing/backend 目录运行 `node fjn_app.js`' :
+                 '网络错误：' + crErr.message;
+    crPushMsg('assistant', '😵 ' + crHint);
+  }
+
+  crIsSending = false;
+  document.getElementById('crSendBtn').disabled = false;
+  crScrollBottom();
+}
+
+/* ========== fjn 消息渲染 ========== */
+function crPushMsg(role, text) {
+  var crBox = document.getElementById('crChatBox');
+  var crDiv = document.createElement('div');
+  crDiv.className = 'cr_msg' + (role === 'user' ? ' cr_user' : '');
+  crDiv.innerHTML =
+    '<div class="cr_avatar">' + (role === 'user' ? '🙂' : '🍅') + '</div>' +
+    '<div class="cr_bubble">' + crEscape(text) + '</div>';
+  crBox.appendChild(crDiv);
+  crScrollBottom();
+  return crDiv;
+}
+
+function crEscape(s) {
+  return String(s).replace(/[<>&]/g, function (c) {
+    return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c];
+  });
+}
+
+function crScrollBottom() {
+  var crBox = document.getElementById('crChatBox');
+  crBox.scrollTop = crBox.scrollHeight;
+}
+</script>
+</body>
+</html>
