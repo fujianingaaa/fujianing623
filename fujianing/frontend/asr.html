@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    姓名：付佳宁 | 学号：24002120623 |
+    时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+    说明：语音识别页面，支持浏览器录音或上传音频，返回转写文字
+  -->
+  <title>语音识别 · 付佳宁课程作业作品集</title>
+  <link rel="stylesheet" href="css/fjn_main.css">
+  <link rel="stylesheet" href="css/fjn_asr.css">
+</head>
+<body>
+  <canvas id="fjnBgCanvas" class="fjn_canvas"></canvas>
+  <div class="fjn_aurora fjn_aurora--cyan"></div>
+  <div class="fjn_aurora fjn_aurora--violet"></div>
+
+  <main class="fjn_shell fjn_shell--asr">
+    <!-- 左栏：录音 / 上传 -->
+    <section class="fjn_card fjn_card--asr">
+      <a class="fjn_back" href="index.html">← 返回首页</a>
+
+      <div class="fjn_asr__head">
+        <p class="fjn_kicker"><span class="fjn_dot"></span>AI · 语音转写</p>
+        <h1>语音识别</h1>
+        <p class="fjn_asr__desc">直接录音或上传音频文件，模型（Qwen-Audio-3.0-ASR-Flash）会自动转写为文字。</p>
+      </div>
+
+      <!-- 录音区 -->
+      <div class="fjn_asr__record">
+        <button type="button" class="fjn_asr__mic" id="fjnAsrMic" title="点击开始录音">
+          <span class="fjn_asr__mic-icon" id="fjnAsrMicIcon">🎙</span>
+        </button>
+        <div class="fjn_asr__record-info">
+          <p class="fjn_asr__record-text" id="fjnAsrRecordText">点击麦克风开始录音</p>
+          <p class="fjn_asr__record-timer" id="fjnAsrTimer">00:00</p>
+        </div>
+      </div>
+
+      <div class="fjn_asr__or"><span>或上传音频文件</span></div>
+
+      <!-- 上传区 -->
+      <div class="fjn_asr__drop" id="fjnAsrDrop">
+        <input type="file" id="fjnAsrFile" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.webm,.flac,.mp4" hidden>
+        <div class="fjn_asr__drop-inner" id="fjnAsrDropInner">
+          <div class="fjn_asr__drop-icon">🎵</div>
+          <p class="fjn_asr__drop-text">拖拽音频到此处，或 <button type="button" id="fjnAsrBrowse" class="fjn_link-btn">点击选择音频</button></p>
+          <p class="fjn_asr__drop-hint">支持 wav / mp3 / m4a / aac / ogg / webm / flac / mp4，单个 ≤ 20MB</p>
+        </div>
+        <div class="fjn_asr__file" id="fjnAsrFileInfo" hidden>
+          <div class="fjn_asr__file-head">
+            <span class="fjn_asr__file-name" id="fjnAsrFileName"></span>
+            <button type="button" class="fjn_asr__remove" id="fjnAsrRemove" title="移除音频">✕</button>
+          </div>
+          <audio id="fjnAsrPlayer" controls preload="metadata"></audio>
+        </div>
+      </div>
+
+      <div class="fjn_asr__actions">
+        <button type="button" class="fjn_asr__btn" id="fjnAsrSubmit" disabled>开始识别</button>
+        <span class="fjn_asr__status" id="fjnAsrStatus">请先录音或选择音频</span>
+      </div>
+    </section>
+
+    <!-- 右栏：识别结果 -->
+    <section class="fjn_card fjn_card--asr">
+      <div class="fjn_asr__result-head">
+        <h2>识别结果</h2>
+        <span class="fjn_asr__badge" id="fjnAsrModel">等待识别</span>
+      </div>
+
+      <div class="fjn_asr__result" id="fjnAsrResult">
+        <div class="fjn_asr__empty" id="fjnAsrEmpty">
+          <div class="fjn_asr__empty-icon">📝</div>
+          <p>录音或上传音频后点击「开始识别」，这里会展示转写出的文字。</p>
+        </div>
+      </div>
+
+      <div class="fjn_asr__meta" id="fjnAsrMeta" hidden>
+        <span id="fjnAsrMetaInfo"></span>
+        <span id="fjnAsrMetaTime"></span>
+      </div>
+
+      <div class="fjn_asr__foot">
+        <span>POST /api/asr/recognize</span>
+        <span id="fjnAsrCopy" class="fjn_asr__copy" hidden>复制文本</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/fjn_main.js"></script>
+  <script src="js/fjn_asr.js"></script>
+</body>
+</html>

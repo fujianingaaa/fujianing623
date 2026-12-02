@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    姓名：付佳宁 | 学号：24002120623 |
+    时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+    说明：数据库连接测试页，输入用户名密码校验 MySQL 连接是否成功
+  -->
+  <title>数据库连接 · 付佳宁课程作业作品集</title>
+  <link rel="stylesheet" href="css/fjn_main.css">
+  <link rel="stylesheet" href="css/fjn_database.css">
+</head>
+<body>
+  <canvas id="fjnBgCanvas" class="fjn_canvas"></canvas>
+  <div class="fjn_aurora fjn_aurora--cyan"></div>
+  <div class="fjn_aurora fjn_aurora--violet"></div>
+
+  <main class="fjn_shell">
+    <section class="fjn_card fjn_card--db">
+      <a class="fjn_back" href="index.html">← 返回首页</a>
+
+      <p class="fjn_kicker"><span class="fjn_dot"></span>MySQL 连接测试</p>
+      <h1 class="fjn_title">数据库连接</h1>
+      <p class="fjn_subtitle">输入 MySQL 用户名与密码，由后台服务尝试建立连接，并返回连接结果。</p>
+
+      <form class="fjn_form" id="fjnDbForm" autocomplete="off">
+        <label class="fjn_field">
+          <span>用户名</span>
+          <input id="fjnDbUser" name="fjn_db_user" type="text" value="root" placeholder="请输入数据库用户名">
+        </label>
+        <label class="fjn_field">
+          <span>密码</span>
+          <input id="fjnDbPassword" name="fjn_db_password" type="password" value="A3687941a" placeholder="请输入数据库密码">
+        </label>
+        <button class="fjn_submit" id="fjnDbSubmit" type="submit">连接数据库</button>
+      </form>
+
+      <div class="fjn_message" id="fjnDbMessage" role="status" aria-live="polite">
+        <p class="fjn_message__text" id="fjnDbMessageText">尚未连接，点击上方按钮开始测试。</p>
+        <ul class="fjn_message__detail" id="fjnDbMessageDetail"></ul>
+      </div>
+
+      <footer class="fjn_footer">
+        <span>付佳宁 · 24002120623</span>
+        <span>POST /api/db/connect</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/fjn_main.js"></script>
+  <script src="js/fjn_database.js"></script>
+</body>
+</html>

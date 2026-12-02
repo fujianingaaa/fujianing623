@@ -1,0 +1,407 @@
+/**
+ * 姓名：付佳宁 | 学号：24002120623 |
+ * 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：知识库 RAG 页面样式（左右两栏：上传管理 + 问答）
+ */
+
+.fjn_shell--kb {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* 两栏卡片统一 */
+.fjn_card--kb-manage, .fjn_card--kb-qa {
+  padding: 20px 22px;
+}
+
+/* ============ 左栏：管理 ============ */
+.fjn_kb__head h1 {
+  margin: 10px 0 0;
+  font-size: 18px;
+  color: #f3f7ff;
+}
+
+/* 上传区 */
+.fjn_kb__upload {
+  margin-top: 16px;
+  border: 2px dashed rgba(120, 200, 255, 0.3);
+  border-radius: 14px;
+  padding: 24px 16px;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.fjn_kb__upload.fjn_dragover {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.fjn_kb__upload-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  color: #22d3ee;
+}
+
+.fjn_kb__upload-text {
+  color: #c5d5ea;
+  font-size: 14px;
+  margin: 0;
+}
+
+.fjn_kb__upload-hint {
+  color: rgba(150, 162, 196, 0.6);
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.fjn_link-btn {
+  background: none;
+  border: none;
+  color: #22d3ee;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.fjn_link-btn:hover { color: #67e8f9; }
+
+.fjn_kb__upload-status {
+  margin-top: 10px;
+  font-size: 12px;
+  min-height: 16px;
+}
+
+.fjn_kb__upload-status.fjn_ok { color: #6ee7b7; }
+.fjn_kb__upload-status.fjn_err { color: #fca5a5; }
+.fjn_kb__upload-status.fjn_loading { color: #fcd34d; }
+
+/* 文件列表 */
+.fjn_kb__list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 10px;
+  color: var(--fjn_text_dim);
+  font-size: 13px;
+}
+
+.fjn_kb__refresh {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--fjn_text_dim);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fjn_kb__refresh:hover {
+  border-color: #22d3ee;
+  color: #67e8f9;
+}
+
+.fjn_kb__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fjn_kb__empty {
+  text-align: center;
+  color: var(--fjn_text_dim);
+  font-size: 13px;
+  padding: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.fjn_kb__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.fjn_kb__item-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.fjn_kb__item-icon.fjn_ext-txt,
+.fjn_kb__item-icon.fjn_ext-md {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+}
+
+.fjn_kb__item-icon.fjn_ext-docx {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+}
+
+.fjn_kb__item-icon.fjn_ext-pptx {
+  background: linear-gradient(135deg, #c2410c, #f97316);
+}
+
+.fjn_kb__item-icon.fjn_ext-pdf {
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+}
+
+.fjn_kb__item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fjn_kb__item-name {
+  color: #e6f6ff;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fjn_kb__item-meta {
+  color: var(--fjn_text_dim);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.fjn_kb__item-status {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+.fjn_kb__item-status.fjn_st-done {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+}
+
+.fjn_kb__item-status.fjn_st-error {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.fjn_kb__item-del {
+  background: none;
+  border: none;
+  color: rgba(255, 150, 150, 0.6);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.fjn_kb__item-del:hover { color: #fca5a5; }
+
+/* ============ 右栏：问答 ============ */
+.fjn_kb__qa-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fjn_kb__qa-head h2 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 16px;
+}
+
+.fjn_kb__qa-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fjn_text_dim);
+  font-size: 12px;
+}
+
+.fjn_kb__messages {
+  margin-top: 14px;
+  max-height: 540px;
+  min-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.fjn_msg {
+  display: flex;
+  max-width: 85%;
+  animation: fjn_msg_in 0.3s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.fjn_msg--user {
+  align-self: flex-end;
+  justify-content: flex-end;
+}
+
+.fjn_msg--ai {
+  align-self: flex-start;
+}
+
+.fjn_msg__bubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  line-height: 1.7;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fjn_msg--user .fjn_msg__bubble {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.fjn_msg--ai .fjn_msg__bubble {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e6f6ff;
+  border-bottom-left-radius: 4px;
+}
+
+.fjn_msg__bubble--kb {
+  border-left: 3px solid rgba(34, 211, 238, 0.5);
+}
+
+/* 检索来源标签 */
+.fjn_kb__sources {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.fjn_kb__source-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.12);
+  color: #67e8f9;
+}
+
+/* loading */
+.fjn_msg--ai.fjn_msg--loading .fjn_msg__bubble {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 80px;
+}
+
+.fjn_msg--loading .fjn_dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22d3ee;
+  animation: fjn_dot_bounce 1.2s infinite ease-in-out both;
+}
+
+.fjn_msg--loading .fjn_dot:nth-child(1) { animation-delay: -0.32s; }
+.fjn_msg--loading .fjn_dot:nth-child(2) { animation-delay: -0.16s; }
+
+/* 输入区 */
+.fjn_kb__input {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.fjn_kb__input textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #e6f6ff;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.fjn_kb__input textarea::placeholder {
+  color: rgba(150, 162, 196, 0.6);
+}
+
+.fjn_kb__send {
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #22d3ee, #a855f7);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.fjn_kb__send:hover:not(:disabled) { transform: translateY(-1px); }
+.fjn_kb__send:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.fjn_kb__foot {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  color: rgba(150, 162, 196, 0.65);
+  font-size: 12px;
+}
+
+.fjn_dot--green {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+@keyframes fjn_msg_in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fjn_dot_bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+  .fjn_shell--kb {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .fjn_card--kb-manage, .fjn_card--kb-qa { padding: 14px; }
+  .fjn_kb__qa-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .fjn_msg { max-width: 92%; }
+}

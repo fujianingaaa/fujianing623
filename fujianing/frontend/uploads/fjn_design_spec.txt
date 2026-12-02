@@ -1,0 +1,45 @@
+前端页面设计规范（付佳宁课程作业）
+
+一、色彩体系（深色科技风）
+主背景：#060c28（极深蓝黑）
+主色（青）：#22d3ee（tailwind cyan-400）
+次色（紫）：#a855f7（tailwind purple-500）
+强调色（品红）：#db2777
+文本主色：#f3f7ff
+文本次色：rgba(180, 200, 230, 0.7)
+
+二、布局规则
+- 主体卡片宽度 max-width: 820px ~ 1020px，居中显示
+- 所有卡片使用玻璃拟态：rgba(255,255,255,0.06) 背景 + 1px rgba(255,255,255,0.08) 边框 + 18px 圆角
+- 卡片之间间距 18px，内部 padding 16px ~ 24px 响应式调整
+- 网格布局使用 grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+- 断点：720px 和 520px
+
+三、交互动效
+- 卡片 hover: translateY(-3px) + 阴影加深
+- 消息气泡入场动画：fadeIn + translateY(6px)，cubic-bezier(0.2, 0.75, 0.2, 1)
+- Loading 动画：3 个圆点 bounce，使用 CSS @keyframes
+- 响应时间 < 200ms，超过 200ms 有明确的 loading 状态
+
+四、字体与字号
+- 标题 h1：17px ~ 20px，font-weight 600
+- 小标题 h2：15px ~ 16px
+- 正文 p / li：13px ~ 14px，line-height 1.6 ~ 1.75
+- 等宽字体：使用 "SFMono-Regular", Consolas, "Liberation Mono", monospace
+- letter-spacing：标题 0.02em，元数据 0.08em
+
+五、Canvas 背景动画
+- 粒子数量：80~120 个，随机分布
+- 连接线：距离 < 140px 时连线，宽度 1px，透明度随距离衰减
+- 粒子速度：0.3 ~ 0.8 px/frame，mouse 悬停排斥
+
+六、可访问性
+- 所有交互元素有 hover 和 focus 状态
+- 图片有 alt 属性
+- 输入框有 placeholder 和 type 校验
+- 移动端禁止横向滚动
+
+七、响应式设计
+- 所有页面在 375px 宽度下可用（iPhone SE）
+- 图片 width: 100%, height: auto
+- 网格在 520px 以下强制单列

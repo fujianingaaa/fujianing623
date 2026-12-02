@@ -1,0 +1,158 @@
+/**
+ * 姓名：付佳宁 | 学号：24002120623 |
+ * 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：图文列表页样式，网格布局 + 上图下文卡片，公共基础样式复用 fjn_main.css
+ */
+
+.fjn_card--gallery {
+  width: min(1020px, 100%);
+}
+
+.fjn_gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fjn_gallery__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: fjn_rise 0.6s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.fjn_gallery__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(110, 231, 255, 0.45);
+  box-shadow: 0 20px 40px rgba(6, 12, 40, 0.5);
+}
+
+.fjn_gallery__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(140deg, #1e3a8a, #0ea5e9);
+}
+
+.fjn_gallery__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.fjn_gallery__card:hover .fjn_gallery__img {
+  transform: scale(1.05);
+}
+
+/* 图片加载失败时的占位色块 */
+.fjn_gallery__broken {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.1em;
+}
+
+.fjn_gallery__media--broken .fjn_gallery__broken {
+  display: flex;
+}
+
+.fjn_gallery__broken span {
+  font-size: 12px;
+}
+
+.fjn_gallery__broken strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fjn_gallery__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.fjn_gallery__category {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border: 1px solid rgba(139, 123, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(139, 123, 255, 0.12);
+  color: #c9c2ff;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.fjn_gallery__title {
+  margin: 2px 0 0;
+  color: #f3f7ff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.fjn_gallery__desc {
+  margin: 0;
+  color: var(--fjn_text_dim);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fjn_gallery__state {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  color: var(--fjn_text_dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.fjn_gallery__state--error {
+  border-color: rgba(255, 120, 150, 0.45);
+  background: rgba(255, 120, 150, 0.08);
+  color: #ffb3c4;
+}
+
+.fjn_gallery__state--hidden {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .fjn_card--gallery {
+    padding: 28px 18px 20px;
+  }
+
+  .fjn_gallery {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .fjn_gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .fjn_gallery__title {
+    font-size: 15px;
+  }
+}

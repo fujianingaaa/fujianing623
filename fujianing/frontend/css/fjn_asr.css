@@ -1,0 +1,374 @@
+/**
+ * 姓名：付佳宁 | 学号：24002120623 |
+ * 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：语音识别页面样式（左右两栏：录音上传 + 转写结果）
+ */
+
+.fjn_shell--asr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.fjn_card--asr {
+  width: 100%;
+  padding: 24px 26px 20px;
+}
+
+/* 左栏标题 */
+.fjn_asr__head .fjn_kicker {
+  margin-bottom: 12px;
+}
+
+.fjn_asr__head h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #f3f7ff;
+}
+
+.fjn_asr__desc {
+  margin: 0 0 18px;
+  color: var(--fjn_text_dim);
+  font-size: 13px;
+}
+
+/* 录音区 */
+.fjn_asr__record {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.fjn_asr__mic {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 231, 255, 0.35);
+  background: rgba(110, 231, 255, 0.08);
+  cursor: pointer;
+  font-size: 24px;
+  color: #fff;
+  transition: all 0.2s;
+}
+
+.fjn_asr__mic:hover {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.16);
+}
+
+.fjn_asr__mic.fjn_recording {
+  border-color: #ff6b8b;
+  background: rgba(255, 107, 139, 0.18);
+  animation: fjn_asr_pulse 1.4s ease-out infinite;
+}
+
+.fjn_asr__record-text {
+  margin: 0;
+  color: #c5d5ea;
+  font-size: 14px;
+}
+
+.fjn_asr__record-timer {
+  margin: 4px 0 0;
+  color: rgba(150, 162, 196, 0.75);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.fjn_asr__or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+  color: rgba(150, 162, 196, 0.5);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.fjn_asr__or::before,
+.fjn_asr__or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* 上传区 */
+.fjn_asr__drop {
+  border: 2px dashed rgba(120, 200, 255, 0.3);
+  border-radius: 14px;
+  padding: 20px 16px;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.fjn_asr__drop.fjn_dragover {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.fjn_asr__drop-icon {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.fjn_asr__drop-text {
+  color: #c5d5ea;
+  font-size: 14px;
+  margin: 0;
+}
+
+.fjn_asr__drop-hint {
+  color: rgba(150, 162, 196, 0.6);
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.fjn_link-btn {
+  background: none;
+  border: none;
+  color: #22d3ee;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.fjn_link-btn:hover { color: #67e8f9; }
+
+/* 已选音频 */
+.fjn_asr__file {
+  text-align: left;
+}
+
+.fjn_asr__file[hidden] {
+  display: none;
+}
+
+.fjn_asr__file-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.fjn_asr__file-name {
+  color: #dbe7ff;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.fjn_asr__remove {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(5, 8, 26, 0.75);
+  color: #eef2ff;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fjn_asr__remove:hover {
+  border-color: #ff9ec4;
+  color: #ff9ec4;
+}
+
+.fjn_asr__file audio {
+  width: 100%;
+  height: 36px;
+}
+
+/* 操作区 */
+.fjn_asr__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.fjn_asr__btn {
+  padding: 10px 26px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #2f6bff, #8b3bff);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 10px 24px rgba(47, 107, 255, 0.3);
+}
+
+.fjn_asr__btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(47, 107, 255, 0.42);
+}
+
+.fjn_asr__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.fjn_asr__status {
+  font-size: 12px;
+  color: rgba(150, 162, 196, 0.8);
+}
+
+.fjn_asr__status.fjn_ok { color: #6ee7b7; }
+.fjn_asr__status.fjn_err { color: #fca5a5; }
+.fjn_asr__status.fjn_loading { color: #fcd34d; }
+
+/* 右栏结果 */
+.fjn_asr__result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.fjn_asr__result-head h2 {
+  margin: 0;
+  font-size: 16px;
+  color: #f3f7ff;
+}
+
+.fjn_asr__badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(110, 231, 255, 0.3);
+  background: rgba(110, 231, 255, 0.08);
+  color: #9fe9ff;
+  font-size: 11px;
+  max-width: 62%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fjn_asr__result {
+  min-height: 300px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(4, 8, 22, 0.35);
+}
+
+.fjn_asr__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  text-align: center;
+  color: rgba(150, 162, 196, 0.65);
+  font-size: 13px;
+}
+
+.fjn_asr__empty-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+  opacity: 0.7;
+}
+
+.fjn_asr__text {
+  margin: 0;
+  color: #e6edff;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: fjn_asr_fade 0.4s ease both;
+}
+
+.fjn_asr__error {
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+.fjn_asr__loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fcd34d;
+  font-size: 13px;
+  min-height: 260px;
+  justify-content: center;
+}
+
+.fjn_asr__meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: rgba(150, 162, 196, 0.7);
+  font-size: 11px;
+}
+
+.fjn_asr__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(150, 162, 196, 0.55);
+  font-size: 11px;
+}
+
+.fjn_asr__copy {
+  cursor: pointer;
+  color: #9fe9ff;
+  border: 1px solid rgba(110, 231, 255, 0.3);
+  border-radius: 999px;
+  padding: 3px 12px;
+  transition: all 0.2s;
+}
+
+.fjn_asr__copy[hidden] {
+  display: none;
+}
+
+.fjn_asr__copy:hover {
+  border-color: #22d3ee;
+  color: #67e8f9;
+}
+
+@keyframes fjn_asr_pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0.5); }
+  70% { box-shadow: 0 0 0 14px rgba(255, 107, 139, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0); }
+}
+
+@keyframes fjn_asr_fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .fjn_shell--asr {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .fjn_card--asr { padding: 16px; }
+  .fjn_asr__result { min-height: 220px; }
+  .fjn_asr__empty,
+  .fjn_asr__loading { min-height: 180px; }
+  .fjn_asr__mic { width: 50px; height: 50px; flex-basis: 50px; font-size: 20px; }
+}

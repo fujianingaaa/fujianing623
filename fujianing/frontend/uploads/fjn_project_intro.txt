@@ -1,0 +1,37 @@
+付佳宁课程作业项目介绍
+
+一、项目概述
+本项目为"高级网页设计"课程期末作业，项目类别为"自选"。
+项目定位：一个基于 Node.js + Express + MySQL 的课程作业作品集网站，集成多个独立的前端页面与 AI 应用。
+
+二、技术栈
+前端：原生 HTML5 / CSS3 / JavaScript（ES6+），不使用任何第三方前端库或框架
+后端：Node.js v24 + Express 5 + cors + multer + mammoth + jszip + xml2js + pdf-parse
+数据库：MySQL 9.0（本机），通过 mysql2 连接池访问
+AI 模型：硅基流动 SiliconFlow 平台（DeepSeek-V3）、七牛云 Conatus 模型（qiniu/conatus-free）
+端口：固定 8623
+
+三、已完成页面
+1. 首页 index.html —— Canvas 粒子连线背景 + 玻璃拟态卡片导航
+2. database.html —— MySQL 连接测试页面
+3. news.html —— 科技新闻列表，按发布时间倒序
+4. gallery.html —— 图文网格展示，支持图片加载失败占位
+5. ai-chat.html —— 基于 DeepSeek-V3 的多轮 AI 聊天
+6. customer-service.html —— 基于七牛 Conatus 的在线客服（小付）
+7. knowledge.html —— 知识库管理，支持文件上传、解析、RAG 问答
+
+四、代码规范
+- 所有命名以 fjn_ 或 wy_ 开头
+- 每个文件头部包含姓名、学号、时间、大模型注释块
+- 后端接口统一 JSON 响应格式：{ "code": 0, "msg": "...", "data": {...} }
+- 数据库凭据写入 backend/.env，.env 加入 .gitignore，禁止硬编码
+- API Key 禁止写入代码，统一从 backend/.env 读取
+
+五、运行方式
+双击根目录 start.bat 即可启动，服务地址 http://localhost:8623
+
+六、开发者信息
+姓名：付佳宁
+学号：24002120623
+课程：高级网页设计
+提交时间：2026 年 11 月

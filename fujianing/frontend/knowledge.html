@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    姓名：付佳宁 | 学号：24002120623 |
+    时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+    说明：知识库管理 + RAG 问答页面
+  -->
+  <title>知识库 RAG · 付佳宁课程作业作品集</title>
+  <link rel="stylesheet" href="css/fjn_main.css">
+  <link rel="stylesheet" href="css/fjn_kb.css">
+</head>
+<body>
+  <canvas id="fjnBgCanvas" class="fjn_canvas"></canvas>
+  <div class="fjn_aurora fjn_aurora--cyan"></div>
+  <div class="fjn_aurora fjn_aurora--violet"></div>
+
+  <main class="fjn_shell fjn_shell--kb">
+    <!-- 左侧：知识库管理 -->
+    <section class="fjn_card fjn_card--kb-manage">
+      <div class="fjn_kb__head">
+        <a class="fjn_back" href="index.html">← 返回首页</a>
+        <h1>📚 知识库管理</h1>
+      </div>
+
+      <!-- 上传区 -->
+      <div class="fjn_kb__upload" id="fjnKbDrop">
+        <input type="file" id="fjnKbFile" accept=".docx,.pptx,.pdf,.txt,.md" hidden>
+        <div class="fjn_kb__upload-inner">
+          <div class="fjn_kb__upload-icon">⬆</div>
+          <p class="fjn_kb__upload-text">拖拽文件到此处，或 <button type="button" id="fjnKbBrowse" class="fjn_link-btn">点击选择文件</button></p>
+          <p class="fjn_kb__upload-hint">支持 .docx / .pptx / .pdf / .txt / .md，单文件 ≤ 20MB</p>
+        </div>
+        <div class="fjn_kb__upload-status" id="fjnKbUploadStatus"></div>
+      </div>
+
+      <!-- 文件列表 -->
+      <div class="fjn_kb__list-head">
+        <span>已上传文件（<span id="fjnKbTotal">0</span>）</span>
+        <button type="button" id="fjnKbRefresh" class="fjn_kb__refresh">🔄 刷新</button>
+      </div>
+      <ul class="fjn_kb__list" id="fjnKbList">
+        <li class="fjn_kb__empty">暂无文件，请上传后开始构建知识库</li>
+      </ul>
+    </section>
+
+    <!-- 右侧：RAG 问答 -->
+    <section class="fjn_card fjn_card--kb-qa">
+      <div class="fjn_kb__qa-head">
+        <h2>🤖 基于知识库问答（RAG）</h2>
+        <span class="fjn_kb__qa-info">
+          <span class="fjn_dot fjn_dot--green"></span>
+          检索 + LLM 生成，先七牛后硅基流动
+        </span>
+      </div>
+
+      <div class="fjn_kb__messages" id="fjnKbMessages">
+        <div class="fjn_msg fjn_msg--ai">
+          <div class="fjn_msg__bubble fjn_msg__bubble--kb">
+            知识库已就绪 ✅ 请在左侧上传文件，或直接提问关于知识库的问题 📚
+          </div>
+        </div>
+      </div>
+
+      <div class="fjn_kb__input">
+        <textarea
+          id="fjnKbInput"
+          placeholder="输入关于知识库的问题… （Enter 发送，Shift+Enter 换行）"
+          rows="2"></textarea>
+        <button class="fjn_kb__send" id="fjnKbSend" type="button">发送</button>
+      </div>
+
+      <div class="fjn_kb__foot">
+        <span>POST /api/kb/ask</span>
+        <span id="fjnKbStatus">就绪</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/fjn_main.js"></script>
+  <script src="js/fjn_kb.js"></script>
+</body>
+</html>

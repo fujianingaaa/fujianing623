@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    姓名：付佳宁 | 学号：24002120623 |
+    时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+    说明：在线客服页面，fetch 调用 POST /api/cs/chat
+  -->
+  <title>在线客服 · 付佳宁课程作业作品集</title>
+  <link rel="stylesheet" href="css/fjn_main.css">
+  <link rel="stylesheet" href="css/fjn_cs.css">
+</head>
+<body>
+  <canvas id="fjnBgCanvas" class="fjn_canvas"></canvas>
+  <div class="fjn_aurora fjn_aurora--cyan"></div>
+  <div class="fjn_aurora fjn_aurora--violet"></div>
+
+  <main class="fjn_shell fjn_shell--chat">
+    <section class="fjn_card fjn_card--cs">
+      <div class="fjn_cs__head">
+        <a class="fjn_back" href="index.html">← 返回首页</a>
+        <div class="fjn_cs__header">
+          <div class="fjn_cs__avatar">客</div>
+          <div class="fjn_cs__title">
+            <h1>在线客服 · 小付</h1>
+            <p><span class="fjn_dot fjn_dot--green"></span>在线 · 七牛 Conatus</p>
+          </div>
+          <button class="fjn_cs__human" id="fjnCsHuman" title="联系人工客服">转人工</button>
+        </div>
+      </div>
+
+      <div class="fjn_cs__messages" id="fjnCsMessages">
+        <div class="fjn_msg fjn_msg--ai">
+          <div class="fjn_msg__bubble fjn_msg__bubble--cs">
+            您好！我是客服小付 👋 请问有什么可以帮您？
+          </div>
+        </div>
+        <div class="fjn_cs__quick">
+          <button class="fjn_cs__chip" data-q="如何联系人工客服？">🙋 如何联系人工客服？</button>
+          <button class="fjn_cs__chip" data-q="你们的服务时间是？">🕐 服务时间？</button>
+          <button class="fjn_cs__chip" data-q="如何退款？">💸 如何退款？</button>
+          <button class="fjn_cs__chip" data-q="产品有哪些功能？">📦 产品功能介绍</button>
+        </div>
+      </div>
+
+      <div class="fjn_cs__input">
+        <textarea
+          id="fjnCsInput"
+          placeholder="请输入问题…（Enter 发送，Shift+Enter 换行）"
+          rows="2"></textarea>
+        <button class="fjn_cs__send" id="fjnCsSend" type="button">发送</button>
+      </div>
+
+      <div class="fjn_cs__foot">
+        <span>POST /api/cs/chat</span>
+        <span id="fjnCsStatus">就绪</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/fjn_main.js"></script>
+  <script src="js/fjn_cs.js"></script>
+</body>
+</html>

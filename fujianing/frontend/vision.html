@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    姓名：付佳宁 | 学号：24002120623 |
+    时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+    说明：图像识别页面，上传图片后由多模态视觉模型返回图片描述
+  -->
+  <title>图像识别 · 付佳宁课程作业作品集</title>
+  <link rel="stylesheet" href="css/fjn_main.css">
+  <link rel="stylesheet" href="css/fjn_vision.css">
+</head>
+<body>
+  <canvas id="fjnBgCanvas" class="fjn_canvas"></canvas>
+  <div class="fjn_aurora fjn_aurora--cyan"></div>
+  <div class="fjn_aurora fjn_aurora--violet"></div>
+
+  <main class="fjn_shell fjn_shell--vision">
+    <!-- 左栏：上传与预览 -->
+    <section class="fjn_card fjn_card--vision">
+      <a class="fjn_back" href="index.html">← 返回首页</a>
+
+      <div class="fjn_vision__head">
+        <p class="fjn_kicker"><span class="fjn_dot"></span>AI · 多模态视觉</p>
+        <h1>图像识别</h1>
+        <p class="fjn_vision__desc">上传一张图片，视觉模型将自动识别画面内容并用中文返回详细描述。</p>
+      </div>
+
+      <div class="fjn_vision__drop" id="fjnVisionDrop">
+        <input type="file" id="fjnVisionFile" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>
+        <div class="fjn_vision__drop-inner" id="fjnVisionDropInner">
+          <div class="fjn_vision__drop-icon">🖼</div>
+          <p class="fjn_vision__drop-text">拖拽图片到此处，或 <button type="button" id="fjnVisionBrowse" class="fjn_link-btn">点击选择图片</button></p>
+          <p class="fjn_vision__drop-hint">支持 jpg / png / webp / gif / bmp，单张 ≤ 10MB</p>
+        </div>
+        <div class="fjn_vision__preview" id="fjnVisionPreview" hidden>
+          <img id="fjnVisionImg" alt="待识别图片预览">
+          <button type="button" class="fjn_vision__remove" id="fjnVisionRemove" title="移除图片">✕</button>
+        </div>
+      </div>
+
+      <label class="fjn_vision__label" for="fjnVisionPrompt">识别要求（可选）</label>
+      <textarea id="fjnVisionPrompt" class="fjn_vision__prompt" rows="2"
+        placeholder="不填则默认详细描述：主要物体、场景、颜色、文字与氛围"></textarea>
+
+      <div class="fjn_vision__actions">
+        <button type="button" class="fjn_vision__btn" id="fjnVisionSubmit" disabled>开始识别</button>
+        <span class="fjn_vision__status" id="fjnVisionStatus">请先选择一张图片</span>
+      </div>
+    </section>
+
+    <!-- 右栏：识别结果 -->
+    <section class="fjn_card fjn_card--vision">
+      <div class="fjn_vision__result-head">
+        <h2>识别结果</h2>
+        <span class="fjn_vision__badge" id="fjnVisionModel">等待识别</span>
+      </div>
+
+      <div class="fjn_vision__result" id="fjnVisionResult">
+        <div class="fjn_vision__empty" id="fjnVisionEmpty">
+          <div class="fjn_vision__empty-icon">🔍</div>
+          <p>上传图片并点击「开始识别」，这里会展示模型返回的描述。</p>
+        </div>
+      </div>
+
+      <div class="fjn_vision__meta" id="fjnVisionMeta" hidden>
+        <span id="fjnVisionMetaSize"></span>
+        <span id="fjnVisionMetaTime"></span>
+      </div>
+
+      <div class="fjn_vision__foot">
+        <span>POST /api/vision/recognize</span>
+        <span>七牛多模态视觉模型</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/fjn_main.js"></script>
+  <script src="js/fjn_vision.js"></script>
+</body>
+</html>

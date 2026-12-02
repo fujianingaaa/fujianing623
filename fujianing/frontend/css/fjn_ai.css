@@ -1,0 +1,207 @@
+/**
+ * 姓名：付佳宁 | 学号：24002120623 |
+ * 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：AI 聊天页样式
+ */
+
+.fjn_shell--chat {
+  align-items: stretch;
+}
+
+.fjn_card--chat {
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 100%);
+  min-height: 75vh;
+  padding: 20px 24px 16px;
+}
+
+.fjn_chat__head {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+.fjn_chat__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fjn_chat__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #a855f7);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.fjn_chat__title h1 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.fjn_chat__title p {
+  margin: 2px 0 0;
+  color: var(--fjn_text_dim);
+  font-size: 12px;
+}
+
+.fjn_chat__clear {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fjn_text_dim);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fjn_chat__clear:hover {
+  border-color: rgba(255, 120, 150, 0.5);
+  color: #ffb3c4;
+}
+
+.fjn_chat__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 6px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+}
+
+.fjn_msg {
+  display: flex;
+  max-width: 85%;
+  animation: fjn_msg_in 0.3s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.fjn_msg--user {
+  align-self: flex-end;
+  justify-content: flex-end;
+}
+
+.fjn_msg--ai {
+  align-self: flex-start;
+}
+
+.fjn_msg__bubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  line-height: 1.7;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fjn_msg--user .fjn_msg__bubble {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.fjn_msg--ai .fjn_msg__bubble {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e6f6ff;
+  border-bottom-left-radius: 4px;
+}
+
+.fjn_msg--ai.fjn_msg--loading .fjn_msg__bubble {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 80px;
+}
+
+.fjn_msg--loading .fjn_dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9fe9ff;
+  animation: fjn_dot_bounce 1.2s infinite ease-in-out both;
+}
+
+.fjn_msg--loading .fjn_dot:nth-child(1) { animation-delay: -0.32s; }
+.fjn_msg--loading .fjn_dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes fjn_msg_in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fjn_dot_bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+
+.fjn_chat__input {
+  flex-shrink: 0;
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.fjn_chat__input textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #e6f6ff;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.fjn_chat__input textarea::placeholder {
+  color: rgba(150, 162, 196, 0.6);
+}
+
+.fjn_chat__send {
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #22d3ee, #a855f7);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.fjn_chat__send:hover:not(:disabled) { transform: translateY(-1px); }
+.fjn_chat__send:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.fjn_chat__foot {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  color: rgba(150, 162, 196, 0.65);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .fjn_card--chat { padding: 14px 14px 12px; min-height: 85vh; }
+  .fjn_msg { max-width: 92%; }
+  .fjn_chat__title h1 { font-size: 15px; }
+}

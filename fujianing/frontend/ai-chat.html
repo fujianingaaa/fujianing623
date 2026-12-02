@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    姓名：付佳宁 | 学号：24002120623 |
+    时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+    说明：AI 聊天页面，fetch 调用 POST /api/ai/chat
+  -->
+  <title>AI 聊天 · 付佳宁课程作业作品集</title>
+  <link rel="stylesheet" href="css/fjn_main.css">
+  <link rel="stylesheet" href="css/fjn_ai.css">
+</head>
+<body>
+  <canvas id="fjnBgCanvas" class="fjn_canvas"></canvas>
+  <div class="fjn_aurora fjn_aurora--cyan"></div>
+  <div class="fjn_aurora fjn_aurora--violet"></div>
+
+  <main class="fjn_shell fjn_shell--chat">
+    <section class="fjn_card fjn_card--chat">
+      <div class="fjn_chat__head">
+        <a class="fjn_back" href="index.html">← 返回首页</a>
+        <div class="fjn_chat__header">
+          <div class="fjn_chat__avatar">AI</div>
+          <div class="fjn_chat__title">
+            <h1>AI 聊天助手</h1>
+            <p>基于硅基流动 SiliconFlow · DeepSeek-V3</p>
+          </div>
+          <button class="fjn_chat__clear" id="fjnChatClear" title="清空对话">清空</button>
+        </div>
+      </div>
+
+      <div class="fjn_chat__messages" id="fjnChatMessages">
+        <div class="fjn_msg fjn_msg--ai">
+          <div class="fjn_msg__bubble">
+            你好，我是 AI 助手 🤖 有什么可以帮你的？
+          </div>
+        </div>
+      </div>
+
+      <div class="fjn_chat__input">
+        <textarea
+          id="fjnChatInput"
+          placeholder="输入消息… （Enter 发送，Shift+Enter 换行）"
+          rows="2"></textarea>
+        <button class="fjn_chat__send" id="fjnChatSend" type="button">发送</button>
+      </div>
+
+      <div class="fjn_chat__foot">
+        <span>POST /api/ai/chat</span>
+        <span id="fjnChatStatus">就绪</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/fjn_main.js"></script>
+  <script src="js/fjn_ai.js"></script>
+</body>
+</html>

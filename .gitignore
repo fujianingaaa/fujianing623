@@ -1,4 +1,4 @@
-# 333 是历史上独立初始化的仓库，只排除其 .git 元数据，保留源码
+﻿# 333 是历史上独立初始化的仓库，只排除其 .git 元数据，保留源码
 333/.git/
 
 # 本地编辑器与系统文件
@@ -14,4 +14,8 @@ _4zip_inspect/
 node_modules/
 swiper/
 
-fujianing/
+
+# fujianing 后端（含 .env 密钥，不提交）
+fujianing/.env
+fujianing/backend/
+fujianing/**/.env

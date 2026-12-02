@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    姓名：付佳宁 | 学号：24002120623 |
+    时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+    说明：项目首页，展示项目信息与所有已完成页面的导航入口
+  -->
+  <title>付佳宁 · 课程作业作品集</title>
+  <link rel="stylesheet" href="css/fjn_main.css">
+</head>
+<body>
+  <canvas id="fjnBgCanvas" class="fjn_canvas"></canvas>
+  <div class="fjn_aurora fjn_aurora--cyan"></div>
+  <div class="fjn_aurora fjn_aurora--violet"></div>
+
+  <main class="fjn_shell">
+    <section class="fjn_card">
+      <p class="fjn_kicker"><span class="fjn_dot"></span>高级网页设计 · 课程作业</p>
+
+      <h1 class="fjn_title">付佳宁 · 课程作业作品集</h1>
+      <p class="fjn_subtitle">原生 HTML / CSS / JavaScript 构建前端界面，Node.js + Express 提供接口服务，MySQL 存储业务数据。</p>
+
+      <dl class="fjn_meta">
+        <div class="fjn_meta__item">
+          <dt>姓名</dt>
+          <dd>付佳宁</dd>
+        </div>
+        <div class="fjn_meta__item">
+          <dt>学号</dt>
+          <dd>24002120623</dd>
+        </div>
+        <div class="fjn_meta__item">
+          <dt>项目类别</dt>
+          <dd>自选</dd>
+        </div>
+      </dl>
+
+      <h2 class="fjn_section_title">页面导航</h2>
+      <ul class="fjn_nav" id="fjnNavList">
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link fjn_nav__link--current" href="index.html">
+            <span class="fjn_nav__index">01</span>
+            <span class="fjn_nav__text">
+              <strong>首页 <em class="fjn_tag">当前页</em></strong>
+              <small>项目信息与全部页面入口</small>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link" href="database.html">
+            <span class="fjn_nav__index">02</span>
+            <span class="fjn_nav__text">
+              <strong>数据库连接</strong>
+              <small>输入 MySQL 账号密码测试连接</small>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link" href="news.html">
+            <span class="fjn_nav__index">03</span>
+            <span class="fjn_nav__text">
+              <strong>科技新闻列表</strong>
+              <small>读取 MySQL 新闻表的列表展示</small>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link" href="gallery.html">
+            <span class="fjn_nav__index">04</span>
+            <span class="fjn_nav__text">
+              <strong>图文列表</strong>
+              <small>网格布局的上图下文卡片展示</small>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link" href="ai-chat.html">
+            <span class="fjn_nav__index">05</span>
+            <span class="fjn_nav__text">
+              <strong>AI 聊天</strong>
+              <small>硅基流动 · DeepSeek-V3 多轮对话</small>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link" href="customer-service.html">
+            <span class="fjn_nav__index">06</span>
+            <span class="fjn_nav__text">
+              <strong>在线客服</strong>
+              <small>七牛 Conatus · 在线问答 + 转人工</small>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link" href="knowledge.html">
+            <span class="fjn_nav__index">07</span>
+            <span class="fjn_nav__text">
+              <strong>知识库 RAG</strong>
+              <span>📚 文件上传 · 解析分块 · 检索问答</span>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link" href="vision.html">
+            <span class="fjn_nav__index">08</span>
+            <span class="fjn_nav__text">
+              <strong>图像识别</strong>
+              <small>上传图片 · 多模态模型返回描述</small>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link" href="asr.html">
+            <span class="fjn_nav__index">09</span>
+            <span class="fjn_nav__text">
+              <strong>语音识别</strong>
+              <small>录音/上传音频 · 转写为文字</small>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+        <li class="fjn_nav__item">
+          <a class="fjn_nav__link" href="llm-practice.html">
+            <span class="fjn_nav__index">10</span>
+            <span class="fjn_nav__text">
+              <strong>LLM 实践测试</strong>
+              <small>5 个 AI 模块 · 运行截图汇总</small>
+            </span>
+            <span class="fjn_nav__arrow">→</span>
+          </a>
+        </li>
+      </ul>
+      <p class="fjn_hint" id="fjnNavHint">后续新建的页面会在此处追加超链接入口。</p>
+
+      <footer class="fjn_footer">
+        <span>付佳宁 · 24002120623</span>
+        <span>前端原生技术栈 · 后端端口 8623</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/fjn_main.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+/**
+ * 姓名：付佳宁 | 学号：24002120623 |
+ * 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：首页样式，深色玻璃拟态风格 + 渐变点缀
+ */
+
+:root {
+  --fjn_bg_deep: #05081a;
+  --fjn_text: #eef2ff;
+  --fjn_text_dim: #96a2c4;
+  --fjn_line: rgba(255, 255, 255, 0.12);
+  --fjn_accent_cyan: #6ee7ff;
+  --fjn_accent_violet: #8b7bff;
+  --fjn_accent_pink: #ff9ec4;
+  --fjn_card_bg: rgba(13, 19, 44, 0.62);
+  --fjn_radius: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: var(--fjn_text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 8%, #16205a 0%, rgba(22, 32, 90, 0) 52%),
+    radial-gradient(circle at 88% 88%, #2a1450 0%, rgba(42, 20, 80, 0) 52%),
+    linear-gradient(160deg, #05081a 0%, #080e26 48%, #04060f 100%);
+  background-attachment: fixed;
+}
+
+.fjn_canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.fjn_aurora {
+  position: fixed;
+  z-index: 0;
+  width: 46vw;
+  height: 46vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.32;
+  pointer-events: none;
+  animation: fjn_float 18s ease-in-out infinite;
+}
+
+.fjn_aurora--cyan {
+  top: -14vw;
+  left: -10vw;
+  background: radial-gradient(circle, #2f6bff 0%, rgba(47, 107, 255, 0) 68%);
+}
+
+.fjn_aurora--violet {
+  right: -12vw;
+  bottom: -16vw;
+  background: radial-gradient(circle, #8b3bff 0%, rgba(139, 59, 255, 0) 68%);
+  animation-delay: -9s;
+}
+
+.fjn_shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 72px 24px 64px;
+}
+
+.fjn_card {
+  width: min(920px, 100%);
+  padding: 46px 48px 30px;
+  border: 1px solid var(--fjn_line);
+  border-radius: var(--fjn_radius);
+  background: var(--fjn_card_bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    0 32px 90px rgba(2, 5, 18, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  animation: fjn_rise 0.85s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.fjn_kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 7px 16px 7px 12px;
+  border: 1px solid rgba(110, 231, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(110, 231, 255, 0.08);
+  color: #b8ecff;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.fjn_dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fjn_accent_cyan);
+  box-shadow: 0 0 0 0 rgba(110, 231, 255, 0.6);
+  animation: fjn_pulse 2.4s ease-out infinite;
+}
+
+.fjn_title {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 4.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+  background: linear-gradient(100deg, #ffffff 0%, #c9dcff 42%, var(--fjn_accent_violet) 78%, var(--fjn_accent_pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fjn_subtitle {
+  margin: 0 0 30px;
+  max-width: 660px;
+  color: var(--fjn_text_dim);
+  font-size: 15px;
+}
+
+.fjn_meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 34px;
+}
+
+.fjn_meta__item {
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid rgba(110, 231, 255, 0.6);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.fjn_meta__item dt {
+  color: var(--fjn_text_dim);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.fjn_meta__item dd {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.fjn_section_title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #c7d3f2;
+}
+
+.fjn_section_title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
+}
+
+.fjn_nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fjn_nav__item {
+  animation: fjn_rise 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  animation-delay: 0.12s;
+}
+
+.fjn_nav__link {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.fjn_nav__link:hover {
+  transform: translateY(-3px);
+  border-color: rgba(110, 231, 255, 0.55);
+  background: linear-gradient(135deg, rgba(110, 231, 255, 0.12), rgba(139, 123, 255, 0.1));
+  box-shadow: 0 18px 40px rgba(6, 12, 40, 0.55);
+}
+
+.fjn_nav__link:hover .fjn_nav__arrow {
+  transform: translateX(6px);
+  color: var(--fjn_accent_cyan);
+}
+
+.fjn_nav__index {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(140deg, var(--fjn_accent_cyan), var(--fjn_accent_violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fjn_nav__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fjn_nav__text strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.fjn_nav__text small {
+  color: var(--fjn_text_dim);
+  font-size: 13px;
+}
+
+.fjn_tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(110, 231, 255, 0.14);
+  border: 1px solid rgba(110, 231, 255, 0.35);
+  color: #a9e9ff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.fjn_nav__arrow {
+  margin-left: auto;
+  color: var(--fjn_text_dim);
+  font-size: 18px;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.fjn_hint {
+  margin: 14px 0 0;
+  color: rgba(150, 162, 196, 0.75);
+  font-size: 13px;
+}
+
+.fjn_back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
+  color: rgba(150, 162, 196, 0.85);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.fjn_back:hover {
+  color: #9fe9ff;
+  transform: translateX(-3px);
+}
+
+.fjn_api_bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border: 1px solid rgba(110, 231, 255, 0.28);
+  border-radius: 14px;
+  background: rgba(110, 231, 255, 0.07);
+}
+
+.fjn_api_bar__label {
+  color: #b8ecff;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.fjn_api_bar__value {
+  flex: 1;
+  min-width: 220px;
+  color: #e6f6ff;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.fjn_api_bar__count {
+  color: var(--fjn_text_dim);
+  font-size: 12px;
+}
+
+.fjn_footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(150, 162, 196, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+@keyframes fjn_rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fjn_pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(110, 231, 255, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(110, 231, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(110, 231, 255, 0);
+  }
+}
+
+@keyframes fjn_float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vw, 0) scale(1.08);
+  }
+}
+
+@media (max-width: 720px) {
+  .fjn_shell {
+    padding: 32px 16px 40px;
+  }
+
+  .fjn_card {
+    padding: 30px 22px 22px;
+    border-radius: 22px;
+  }
+
+  .fjn_meta {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .fjn_nav__link {
+    padding: 15px 16px;
+    gap: 14px;
+  }
+
+  .fjn_nav__index {
+    font-size: 16px;
+  }
+}

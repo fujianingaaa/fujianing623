@@ -1,0 +1,136 @@
+/**
+ * 姓名：付佳宁 | 学号：24002120623 |
+ * 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：数据库连接页专属样式，公共基础样式复用 fjn_main.css
+ */
+
+.fjn_card--db {
+  width: min(640px, 100%);
+}
+
+.fjn_form {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 0;
+}
+
+.fjn_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fjn_field span {
+  color: var(--fjn_text_dim);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.fjn_field input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--fjn_text);
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.fjn_field input:focus {
+  outline: none;
+  border-color: rgba(110, 231, 255, 0.65);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(110, 231, 255, 0.14);
+}
+
+.fjn_submit {
+  margin-top: 6px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #6ee7ff, #8b7bff);
+  color: #06122b;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.fjn_submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(110, 231, 255, 0.24);
+}
+
+.fjn_submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fjn_message {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.fjn_message__text {
+  margin: 0;
+  color: var(--fjn_text_dim);
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.fjn_message--ok {
+  border-color: rgba(80, 230, 170, 0.45);
+  background: rgba(80, 230, 170, 0.1);
+}
+
+.fjn_message--ok .fjn_message__text {
+  color: #8ff0c8;
+}
+
+.fjn_message--error {
+  border-color: rgba(255, 120, 150, 0.5);
+  background: rgba(255, 120, 150, 0.1);
+}
+
+.fjn_message--error .fjn_message__text {
+  color: #ffb3c4;
+}
+
+.fjn_message__detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fjn_message__detail:empty {
+  display: none;
+}
+
+.fjn_message__detail li {
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #c8d6f5;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 720px) {
+  .fjn_card--db {
+    padding: 28px 20px 20px;
+  }
+}

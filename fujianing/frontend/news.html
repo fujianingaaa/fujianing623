@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    姓名：付佳宁 | 学号：24002120623 |
+    时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+    说明：科技新闻列表页，通过 fetch 调用 GET /api/news 渲染新闻列表
+  -->
+  <title>科技新闻 · 付佳宁课程作业作品集</title>
+  <link rel="stylesheet" href="css/fjn_main.css">
+  <link rel="stylesheet" href="css/fjn_news.css">
+</head>
+<body>
+  <canvas id="fjnBgCanvas" class="fjn_canvas"></canvas>
+  <div class="fjn_aurora fjn_aurora--cyan"></div>
+  <div class="fjn_aurora fjn_aurora--violet"></div>
+
+  <main class="fjn_shell">
+    <section class="fjn_card fjn_card--news">
+      <a class="fjn_back" href="index.html">← 返回首页</a>
+
+      <p class="fjn_kicker"><span class="fjn_dot"></span>科技新闻</p>
+      <h1 class="fjn_title">最新科技资讯</h1>
+      <p class="fjn_subtitle">数据来自 MySQL 数据表 fjn_news，按发布时间倒序排列。</p>
+
+      <div class="fjn_api_bar">
+        <span class="fjn_api_bar__label">当前接口</span>
+        <code class="fjn_api_bar__value" id="fjnNewsApi">GET /api/news</code>
+        <span class="fjn_api_bar__count" id="fjnNewsCount">加载中…</span>
+      </div>
+
+      <ul class="fjn_news" id="fjnNewsList"></ul>
+
+      <div class="fjn_news__state" id="fjnNewsState">正在获取新闻数据…</div>
+
+      <footer class="fjn_footer">
+        <span>付佳宁 · 24002120623</span>
+        <span>前端原生技术栈 · 数据由 Express 提供</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/fjn_main.js"></script>
+  <script src="js/fjn_news.js"></script>
+</body>
+</html>

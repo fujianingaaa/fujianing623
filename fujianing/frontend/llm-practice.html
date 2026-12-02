@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    姓名：付佳宁 | 学号：24002120623 |
+    时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+    说明：LLM 实践测试展示页面，每个功能模块下方附对应页面运行截图
+  -->
+  <title>LLM 实践测试 · 付佳宁课程作业作品集</title>
+  <link rel="stylesheet" href="css/fjn_main.css">
+  <link rel="stylesheet" href="css/fjn_llm.css">
+</head>
+<body>
+<a class="cr_backhome" href="../../index.html">← 返回首页目录</a>
+<style>
+  /* cr_ 全站统一返回入口 */
+  .cr_backhome{position:fixed;top:14px;right:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:rgba(16,27,45,.92);color:#e2e8f0;font:700 13px/1 "Microsoft YaHei","PingFang SC",sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(16,27,45,.28);transition:transform .2s ease,background .2s ease}
+  .cr_backhome:hover{transform:translateY(-2px);background:#1d3f7a}
+</style>
+  <canvas id="fjnBgCanvas" class="fjn_canvas"></canvas>
+  <div class="fjn_aurora fjn_aurora--cyan"></div>
+  <div class="fjn_aurora fjn_aurora--violet"></div>
+
+  <main class="fjn_shell fjn_shell--llm">
+    <section class="fjn_card fjn_card--llm">
+      <a class="fjn_back" href="index.html">← 返回首页</a>
+
+      <p class="fjn_kicker"><span class="fjn_dot"></span>LLM 实践测试 · 功能截图汇总</p>
+      <h1 class="fjn_title">LLM 实践测试展示</h1>
+      <p class="fjn_subtitle">围绕大语言模型与多模态模型完成的 5 个实践模块：文本对话、在线客服、知识库 RAG、图像识别、语音识别。每个模块下方附该功能页面的实际运行截图。</p>
+
+      <dl class="fjn_llm__meta">
+        <div><dt>姓名</dt><dd>付佳宁</dd></div>
+        <div><dt>学号</dt><dd>24002120623</dd></div>
+        <div><dt>实践模块</dt><dd>5 个</dd></div>
+        <div><dt>接入平台</dt><dd>硅基流动 / 七牛</dd></div>
+      </dl>
+
+      <div class="fjn_llm__list">
+
+        <!-- 01 AI 聊天 -->
+        <article class="fjn_llm__item">
+          <div class="fjn_llm__head">
+            <span class="fjn_llm__num">01</span>
+            <div class="fjn_llm__head-text">
+              <h2>AI 聊天助手 <span class="fjn_llm__tag">硅基流动 · DeepSeek-V3</span></h2>
+              <p>基于硅基流动 Chat Completions 实现的多轮对话页面，保留最近 20 条上下文；主模型不可用时自动回退 Qwen2.5-7B。</p>
+            </div>
+          </div>
+          <ul class="fjn_llm__points">
+            <li>接口：<code>POST /api/ai/chat</code></li>
+            <li>模型：<code>deepseek-ai/DeepSeek-V3</code></li>
+            <li>页面：<a href="ai-chat.html">ai-chat.html</a></li>
+          </ul>
+          <figure class="fjn_llm__shot">
+            <div class="fjn_llm__shot-bar"><i></i><i></i><i></i><em>localhost:8623/ai-chat.html</em></div>
+            <a href="images/fjn_llm_chat.png" target="_blank" rel="noopener">
+              <img src="images/fjn_llm_chat.png" alt="AI 聊天页面运行截图" loading="lazy">
+            </a>
+            <figcaption>运行截图 01：AI 聊天助手多轮问答（提问「今天天气怎么样」）</figcaption>
+          </figure>
+        </article>
+
+        <!-- 02 在线客服 -->
+        <article class="fjn_llm__item">
+          <div class="fjn_llm__head">
+            <span class="fjn_llm__num">02</span>
+            <div class="fjn_llm__head-text">
+              <h2>在线客服 · 小付 <span class="fjn_llm__tag">七牛 · Conatus</span></h2>
+              <p>使用七牛 OpenAI 兼容接口承载客服角色，注入客服专属系统提示词，提供快捷问题与「转人工」引导。</p>
+            </div>
+          </div>
+          <ul class="fjn_llm__points">
+            <li>接口：<code>POST /api/cs/chat</code></li>
+            <li>模型：<code>qiniu/conatus-free</code></li>
+            <li>页面：<a href="customer-service.html">customer-service.html</a></li>
+          </ul>
+          <figure class="fjn_llm__shot">
+            <div class="fjn_llm__shot-bar"><i></i><i></i><i></i><em>localhost:8623/customer-service.html</em></div>
+            <a href="images/fjn_llm_cs.png" target="_blank" rel="noopener">
+              <img src="images/fjn_llm_cs.png" alt="在线客服页面运行截图" loading="lazy">
+            </a>
+            <figcaption>运行截图 02：在线客服问答与转人工提示</figcaption>
+          </figure>
+        </article>
+
+        <!-- 03 知识库 RAG -->
+        <article class="fjn_llm__item">
+          <div class="fjn_llm__head">
+            <span class="fjn_llm__num">03</span>
+            <div class="fjn_llm__head-text">
+              <h2>知识库 RAG <span class="fjn_llm__tag">检索增强生成</span></h2>
+              <p>支持上传 docx / pptx / pdf / txt / md 文件，解析分块入库；提问时按关键词 n-gram 检索 TOP 5 相关块，再交由大模型生成答案并标注来源。</p>
+            </div>
+          </div>
+          <ul class="fjn_llm__points">
+            <li>接口：<code>POST /api/kb/upload</code>、<code>POST /api/kb/ask</code> 等</li>
+            <li>检索：2-3 字 n-gram + 命中数排序</li>
+            <li>页面：<a href="knowledge.html">knowledge.html</a></li>
+          </ul>
+          <figure class="fjn_llm__shot">
+            <div class="fjn_llm__shot-bar"><i></i><i></i><i></i><em>localhost:8623/knowledge.html</em></div>
+            <a href="images/fjn_llm_kb.png" target="_blank" rel="noopener">
+              <img src="images/fjn_llm_kb.png" alt="知识库 RAG 页面运行截图" loading="lazy">
+            </a>
+            <figcaption>运行截图 03：知识库文件管理与基于知识库的问答</figcaption>
+          </figure>
+        </article>
+
+        <!-- 04 图像识别 -->
+        <article class="fjn_llm__item">
+          <div class="fjn_llm__head">
+            <span class="fjn_llm__num">04</span>
+            <div class="fjn_llm__head-text">
+              <h2>图像识别 <span class="fjn_llm__tag">多模态视觉</span></h2>
+              <p>上传图片后转为 base64 发送给视觉模型，返回主要物体、场景、颜色、文字与氛围的中文描述；主模型失败自动回退备用模型。</p>
+            </div>
+          </div>
+          <ul class="fjn_llm__points">
+            <li>接口：<code>POST /api/vision/recognize</code></li>
+            <li>模型：<code>qwen/qwen3.8-omni-flash</code></li>
+            <li>页面：<a href="vision.html">vision.html</a></li>
+          </ul>
+          <figure class="fjn_llm__shot">
+            <div class="fjn_llm__shot-bar"><i></i><i></i><i></i><em>localhost:8623/vision.html</em></div>
+            <a href="images/fjn_llm_vision.png" target="_blank" rel="noopener">
+              <img src="images/fjn_llm_vision.png" alt="图像识别页面运行截图" loading="lazy">
+            </a>
+            <figcaption>运行截图 04：上传菜品图片并返回详细描述</figcaption>
+          </figure>
+        </article>
+
+        <!-- 05 语音识别 -->
+        <article class="fjn_llm__item">
+          <div class="fjn_llm__head">
+            <span class="fjn_llm__num">05</span>
+            <div class="fjn_llm__head-text">
+              <h2>语音识别 <span class="fjn_llm__tag">Qwen-Audio ASR</span></h2>
+              <p>支持浏览器录音与本地音频上传，音频以 multipart 转发到七牛语音转写接口，输出文字并显示音频时长。</p>
+            </div>
+          </div>
+          <ul class="fjn_llm__points">
+            <li>接口：<code>POST /api/asr/recognize</code></li>
+            <li>模型：<code>qwen-audio-3.0-asr-flash</code></li>
+            <li>页面：<a href="asr.html">asr.html</a></li>
+          </ul>
+          <figure class="fjn_llm__shot">
+            <div class="fjn_llm__shot-bar"><i></i><i></i><i></i><em>localhost:8623/asr.html</em></div>
+            <a href="images/fjn_llm_asr.png" target="_blank" rel="noopener">
+              <img src="images/fjn_llm_asr.png" alt="语音识别页面运行截图" loading="lazy">
+            </a>
+            <figcaption>运行截图 05：上传 mp4 音频并转写为文字</figcaption>
+          </figure>
+        </article>
+
+      </div>
+
+      <footer class="fjn_footer">
+        <span>付佳宁 · 24002120623</span>
+        <span>LLM 实践测试 · 前端原生技术栈</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/fjn_main.js"></script>
+</body>
+</html>
