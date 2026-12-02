@@ -532,6 +532,24 @@
                 transition-duration: .01ms !important;
             }
         }
+        /* cr_ 网页总目录：改为与课堂目录完全一致的卡片网格 */
+        .cr_group-plain {
+            margin-top: 22px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: none;
+        }
+        .cr_group-plain .group-heading {
+            padding: 0 2px 10px;
+            border-bottom: 1px solid var(--line);
+        }
+        .cr_group-plain .practice-grid { margin-top: 12px; }
+        .cr_group-plain + .cr_group-plain { margin-top: 28px; }
+        .practice-card.cr_dense { min-height: 0; padding: 20px; }
+        .practice-card.cr_dense h3 { margin: 14px 0 4px; font-size: 16.5px; }
+        .practice-card.cr_dense .card-index { width: 32px; height: 32px; border-radius: 10px; font-size: 12px; }
+        .practice-card.cr_dense .card-cta { margin-top: 12px; }
     </style>
 </head>
 <body>
@@ -556,8 +574,8 @@
 
     <main>
         <section class="overview" aria-label="网页目录概况">
-            <div class="stat"><strong>14</strong><span>个现有网页入口</span></div>
-            <div class="stat"><strong>4</strong><span>项付佳宁课堂练习</span></div>
+            <div class="stat"><strong>17</strong><span>个现有网页入口</span></div>
+            <div class="stat"><strong>9</strong><span>项付佳宁课堂练习</span></div>
             <div class="stat"><strong>持续更新</strong><span>其余课堂模块后续增加</span></div>
         </section>
 
@@ -567,17 +585,17 @@
                     <p class="section-kicker">CLASSROOM · FU JIANING</p>
                     <h2>付佳宁课堂目录</h2>
                 </div>
-                <p class="section-note">从 Flex 弹性布局复习到 SVG 字体图标，点击卡片即可打开练习页面。</p>
+                <p class="section-note">从 Flex 弹性布局复习到大模型实践，点击卡片即可打开练习页面。</p>
             </div>
 
             <div class="practice-grid">
-                <a class="practice-card" href="333/24002120623fujianing/index.html">
+                <a class="practice-card" href="333/24002120623fujianing/felx.html">
                     <span class="card-index">01</span>
                     <h3>Flex 复习</h3>
                     <p>回顾导航布局与三等分布局，练习使用 Flex 组织页面内容。</p>
                     <span class="card-cta">打开练习页面&nbsp; ↗</span>
                 </a>
-                <a class="practice-card icon-card" href="333/24002120623fujianing/felx.html">
+                <a class="practice-card icon-card" href="333/24002120623fujianing/9.16.html">
                     <span class="card-index">02</span>
                     <h3>字体图标</h3>
                     <p>SVG 图标与标签切换实践，了解图标在网页界面中的呈现方式。</p>
@@ -595,6 +613,36 @@
                     <p>手势滑动切换菜品、双击与双指缩放看图、摇一摇抽菜谱，任务三与任务四各附一段真实录屏演示。</p>
                     <span class="card-cta">打开练习页面&nbsp; ↗</span>
                 </a>
+                <a class="practice-card" href="fujianing/frontend/llm-practice.html">
+                    <span class="card-index">05</span>
+                    <h3>LLM 实践测试</h3>
+                    <p>AI 聊天、在线客服、知识库 RAG、图像识别、语音识别五个模块，每块附实际运行截图。</p>
+                    <span class="card-cta">打开练习页面&nbsp; ↗</span>
+                </a>
+                <a class="practice-card icon-card" href="iconfont-1.html">
+                    <span class="card-index">06</span>
+                    <h3>图标字体 · Font Awesome</h3>
+                    <p>FORMA 画册风格，以字体图标方式展示 40 枚 Font Awesome 图标，本地字体文件渲染。</p>
+                    <span class="card-cta">打开练习页面&nbsp; ↗</span>
+                </a>
+                <a class="practice-card" href="inconfont-2.html">
+                    <span class="card-index">07</span>
+                    <h3>线条图标 · Lucide</h3>
+                    <p>LINEA 画廊风格，以 SVG 方式渲染 24 枚 Lucide 线条图标，可任意重新描边与着色。</p>
+                    <span class="card-cta">打开练习页面&nbsp; ↗</span>
+                </a>
+                <a class="practice-card" href="iconfont-3.html">
+                    <span class="card-index">08</span>
+                    <h3>底部导航 · 字体图标</h3>
+                    <p>移动端固定吸底导航，宽度自适应，4 个导航项，含数字徽章与脉冲红点，字体图标渲染。</p>
+                    <span class="card-cta">打开练习页面&nbsp; ↗</span>
+                </a>
+                <a class="practice-card icon-card" href="iconfont-4.html">
+                    <span class="card-index">09</span>
+                    <h3>底部导航 · SVG</h3>
+                    <p>同款移动端底部导航的深色版本，图标改为内联 SVG，选中时描边加粗，含徽章与红点。</p>
+                    <span class="card-cta">打开练习页面&nbsp; ↗</span>
+                </a>
             </div>
 
             <div class="upcoming">
@@ -607,53 +655,114 @@
         </section>
 
         <section class="section" id="directory">
-            <div class="section-heading">
-                <div>
-                    <p class="section-kicker">ALL PAGES · LOCAL LINKS</p>
-                    <h2>网页总目录</h2>
-                </div>
-                <p class="section-note">收录当前目录下的全部 14 个网页，链接均指向本地文件。</p>
-            </div>
-
-            <section class="directory-group" aria-labelledby="student-work-title">
-                <div class="group-heading">
-                    <h3 id="student-work-title">课堂与作品页面</h3>
-                    <span class="group-count">7 个网页</span>
-                </div>
-                <div class="page-list">
-                    <a class="page-link" href="333/24002120623fujianing/9.16.html"><span>付佳宁 · 9.16 页面</span><span>↗</span></a>
-                    <a class="page-link" href="swiper-three-tasks.html"><span>付佳宁 · Swiper 轮播</span><span>↗</span></a>
-                    <a class="page-link" href="mobile-three-tasks.html"><span>付佳宁 · 移动端三任务（含录屏）</span><span>↗</span></a>
-                    <a class="page-link" href="24002120623fujianing/index.html"><span>付佳宁 · 文学社主页</span><span>↗</span></a>
-                    <a class="page-link" href="新建文件夹/index.html"><span>文学社社 · 首页</span><span>↗</span></a>
-                    <a class="page-link" href="新建文件夹/9.16.html"><span>文学社社 · 9.16 页面</span><span>↗</span></a>
-                    <a class="page-link" href="新建文件夹/felx.html"><span>SVG 图标练习</span><span>↗</span></a>
+            <section class="directory-group cr_group-plain">
+                <div class="practice-grid">
+                    <a class="practice-card cr_dense" href="333/24002120623fujianing/9.16.html">
+                        <span class="card-index">10</span>
+                        <h3>9.16 页面</h3>
+                        <p>SVG 图标标签切换，点击任意标签高亮选中。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card icon-card cr_dense" href="swiper-three-tasks.html">
+                        <span class="card-index">11</span>
+                        <h3>Swiper 轮播</h3>
+                        <p>提示词工程、creative 电影胶片、魔都号 keyboard 与双击放大。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card cr_dense" href="mobile-three-tasks.html">
+                        <span class="card-index">12</span>
+                        <h3>移动端三任务（含录屏）</h3>
+                        <p>手势切换、双击缩放、摇一摇抽菜，附两段演示视频。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card icon-card cr_dense" href="24002120623fujianing/index.html">
+                        <span class="card-index">13</span>
+                        <h3>文学社主页</h3>
+                        <p>图书主题三栏布局还原，含侧边栏与推荐位。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card cr_dense" href="新建文件夹/index.html">
+                        <span class="card-index">14</span>
+                        <h3>文学社社 · 首页</h3>
+                        <p>站点整体布局一比一还原练习。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card icon-card cr_dense" href="新建文件夹/9.16.html">
+                        <span class="card-index">15</span>
+                        <h3>文学社社 · 9.16</h3>
+                        <p>SVG 图标标签切换练习（文学社版本）。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card cr_dense" href="新建文件夹/felx.html">
+                        <span class="card-index">16</span>
+                        <h3>Flex 导航与三等分</h3>
+                        <p>导航栏两端对齐与三列等宽两个经典布局。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card icon-card cr_dense" href="fujianing/frontend/llm-practice.html">
+                        <span class="card-index">17</span>
+                        <h3>LLM 实践测试</h3>
+                        <p>AI 聊天、在线客服、知识库 RAG、图像与语音识别五个模块。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card cr_dense" href="iconfont-1.html">
+                        <span class="card-index">18</span>
+                        <h3>图标字体（Font Awesome）</h3>
+                        <p>FORMA 画册风格，40 枚字体图标以字形渲染。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card icon-card cr_dense" href="inconfont-2.html">
+                        <span class="card-index">19</span>
+                        <h3>线条图标（Lucide）</h3>
+                        <p>LINEA 画廊风格，24 枚内联 SVG 线条图标。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card cr_dense" href="iconfont-3.html">
+                        <span class="card-index">20</span>
+                        <h3>底部导航（字体图标）</h3>
+                        <p>移动端固定吸底导航，含数字徽章与脉冲红点。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card icon-card cr_dense" href="iconfont-4.html">
+                        <span class="card-index">21</span>
+                        <h3>底部导航（SVG）</h3>
+                        <p>同款底部导航的深色版，图标为内联 SVG。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
                 </div>
             </section>
 
-            <section class="directory-group" aria-labelledby="date-work-title">
-                <div class="group-heading">
-                    <h3 id="date-work-title">日期代码练习</h3>
-                    <span class="group-count">6 个网页</span>
-                </div>
-                <div class="page-list">
-                    <a class="page-link" href="日期代码/9.9.html"><span>9.9 练习</span><span>↗</span></a>
-                    <a class="page-link" href="日期代码/9.23.html"><span>9.23 练习</span><span>↗</span></a>
-                    <a class="page-link" href="日期代码/9.30.html"><span>9.30 练习</span><span>↗</span></a>
-                    <a class="page-link" href="日期代码/10.9.html"><span>10.9 练习</span><span>↗</span></a>
-                    <a class="page-link" href="日期代码/10.10.html"><span>10.10 练习</span><span>↗</span></a>
-                    <a class="page-link" href="日期代码/1.html"><span>1 练习</span><span>↗</span></a>
+            <section class="directory-group cr_group-plain">
+                <div class="practice-grid">
+                    <a class="practice-card cr_dense" href="日期代码/event.html">
+                        <span class="card-index">22</span>
+                        <h3>事件的冒泡与捕获</h3>
+                        <p>点击弹窗演示冒泡与捕获顺序，含鼠标坐标与键盘事件。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card icon-card cr_dense" href="日期代码/js_obj_gun.html">
+                        <span class="card-index">23</span>
+                        <h3>JS 内部对象</h3>
+                        <p>Math 取整与随机数、Date 年月日、Array 三种创建方式。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card cr_dense" href="日期代码/js_boj_apply.html">
+                        <span class="card-index">24</span>
+                        <h3>JS 对象应用</h3>
+                        <p>个人明信片案例：模板字符串自我介绍与年级升级。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
+                    <a class="practice-card icon-card cr_dense" href="日期代码/js_boj_fun.html">
+                        <span class="card-index">25</span>
+                        <h3>抓小球游戏</h3>
+                        <p>函数、this 与事件冒泡综合练习，点中小球加分、空白扣分。</p>
+                        <span class="card-cta">打开页面&nbsp; ↗</span>
+                    </a>
                 </div>
             </section>
         </section>
 
         <section class="section" id="prompt">
-            <div class="section-heading">
-                <div>
-                    <p class="section-kicker">ORIGINAL REQUEST</p>
-                    <h2>本页面提示词</h2>
-                </div>
-            </div>
             <div class="prompt-card">
                 <p>创建一个新页面，包括本目录下的所有网页的超链接，使用原生代码，不使用cdn，新页面名称为index.html，主题为的《高级网页设计》课堂实践，美化页面，课堂付佳宁目录中包含flex复习、字体图标、其余模块后续在增加。页面中包括本提示词。</p>
             </div>

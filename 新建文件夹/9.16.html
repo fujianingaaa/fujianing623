@@ -1,51 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
+<!--
+  作者：付佳宁
+  建立时间：2026-11-30（统一视觉改版）
+  使用模型：DeepSeek-V4.1-Flash
+  功能名称：SVG 图标标签切换练习（文学社社 · 9.16）
+-->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SVG图标</title>
- <script src="https://at.alicdn.com/t/c/font_5231919_cyly67b2yq8.js"></script>
- <link rel="stylesheet" href="svg.css">
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>字体图标 · 付佳宁</title>
+  <script src="https://at.alicdn.com/t/c/font_5231919_cyly67b2yq8.js"></script>
+  <link rel="stylesheet" href="../cr-theme.css">
+  <style>
+    /* cr_ 图标标签条 */
+    .cr_tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cr_tabitem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 96px;
+      padding: 18px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--cr_line);
+      background: #fbfcff;
+      color: var(--cr_muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .22s ease;
+    }
+    .cr_tabitem svg, .cr_tabitem .cr_icon { width: 26px; height: 26px; fill: currentColor; }
+    .cr_tabitem:hover { border-color: #b7c4f7; transform: translateY(-2px); }
+    .cr_tabitem.cr_active {
+      border-color: transparent;
+      background: linear-gradient(135deg, #101b2d, #1d3f7a);
+      color: #8ce2d2;
+    }
+  </style>
 </head>
-<body>
-    <h3>SVG图标</h3>
-    <div class="tab-nav">
-        <div class="tab-item active" onclick="changetab(this)">
-          <svg class="icon" aria-hidden="true">
-  <use xlink:href="#icon-dianhua-copy"></use>
-</svg>
-<span>电话</span>
-        </div>
-         <div class="tab-item">
-          <svg class="icon" aria-hidden="true">
-  <use xlink:href="#icon-shoucang"></use>
-</svg>
-<span>收藏</span>
-        </div>
-         <div class="tab-item">
-          <svg class="icon" aria-hidden="true">
-  <use xlink:href="#icon-xihuan"></use>
-</svg>
-<span>喜欢</span>
-        </div>
-         <div class="tab-item">
-          <svg class="icon" aria-hidden="true">
-  <use xlink:href="#icon-sousuo"></use>
-</svg>
-<span>搜索</span>
-        </div>
+<body class="cr_body">
+
+  <header class="cr_site-hero">
+    <div class="cr_site-hero-inner">
+      <div class="cr_site-top">
+        <div class="cr_site-brand"><span class="cr_site-mark">付</span>付佳宁课堂实践</div>
+        <a class="cr_site-back" href="../index.html">返回首页目录 →</a>
+      </div>
+      <span class="cr_site-eyebrow">SVG Icons</span>
+      <h1>字体图标 · <b>SVG 标签切换</b></h1>
+      <p class="cr_site-sub">图标来自图标库 symbol 文件，点击任意标签即可切换选中状态。</p>
     </div>
-    <script>
-        //写一个函数，当我点击当天的item时候，颜色发生变化
-        function changetab(current){
-            let tabs=document.querySelectorAll(".tab-item");
-            for(let i=0;i<tabs.length;i++){
-            tabs [i].classList.remove("active");
-            }
-        current.classList.add("active");
-        }
-    </script> 
+  </header>
+
+  <main class="cr_site-main">
+    <section class="cr_site-card">
+      <h2>图标标签</h2>
+      <div class="cr_tabs">
+        <div class="cr_tabitem cr_active" onclick="cr_changeTab(this)">
+          <svg class="cr_icon" aria-hidden="true"><use xlink:href="#icon-dianhua-copy"></use></svg>
+          <span>电话</span>
+        </div>
+        <div class="cr_tabitem" onclick="cr_changeTab(this)">
+          <svg class="cr_icon" aria-hidden="true"><use xlink:href="#icon-shoucang"></use></svg>
+          <span>收藏</span>
+        </div>
+        <div class="cr_tabitem" onclick="cr_changeTab(this)">
+          <svg class="cr_icon" aria-hidden="true"><use xlink:href="#icon-xihuan"></use></svg>
+          <span>喜欢</span>
+        </div>
+        <div class="cr_tabitem" onclick="cr_changeTab(this)">
+          <svg class="cr_icon" aria-hidden="true"><use xlink:href="#icon-sousuo"></use></svg>
+          <span>搜索</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cr_site-foot">© 2026 付佳宁 · 高级网页设计</footer>
+
+  <script>
+    /* cr_changeTab：清除所有标签的选中态，只高亮当前点击项 */
+    function cr_changeTab(current) {
+      var tabs = document.querySelectorAll(".cr_tabitem");
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove("cr_active");
+      }
+      current.classList.add("cr_active");
+    }
+  </script>
 </body>
 </html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  作者：付佳宁
+  建立时间：2026-11-30
+  使用模型：DeepSeek-V4.1-Flash
+  功能名称：移动端固定底部导航 · SVG 版（iconfont-4.html）
+  说明：4 项底部导航固定吸底、宽度自适应，图标使用 Lucide 内联 SVG，含数字徽章与红点
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NOVA · 移动端底部导航 · SVG</title>
+<style>
+  /* cr_ NOVA 深色移动端：墨黑卡片 + 酸黄强调 + SVG 图标 */
+  :root {
+    --cr_bg: #0a0a0c;
+    --cr_surface: #141419;
+    --cr_fg: #ececea;
+    --cr_muted: #86868f;
+    --cr_primary: #d9f24b;
+    --cr_red: #ff4d4f;
+    --cr_line: rgba(236, 236, 234, .11);
+    --cr_navh: 62px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--cr_fg);
+    background: #050506;
+    line-height: 1.65;
+  }
+
+  .cr_phone {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--cr_bg);
+    padding-bottom: calc(var(--cr_navh) + env(safe-area-inset-bottom, 0px) + 18px);
+  }
+
+  /* 顶部栏 */
+  .cr_top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px 12px;
+    background: rgba(10, 10, 12, .88);
+    backdrop-filter: blur(12px);
+  }
+  .cr_brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .02em;
+  }
+  .cr_brand-mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--cr_primary);
+    color: #0a0a0c;
+  }
+  .cr_brand-mark svg { width: 15px; height: 15px; stroke-width: 2.2; }
+  .cr_top-note { font-size: 11.5px; color: var(--cr_muted); letter-spacing: .06em; }
+
+  /* 内容 */
+  .cr_content { padding: 4px 18px 0; }
+  .cr_hello { margin: 10px 2px 18px; }
+  .cr_hello h1 { font-size: 25px; line-height: 1.3; letter-spacing: -.01em; }
+  .cr_hello h1 b { color: var(--cr_primary); }
+  .cr_hello p { margin-top: 6px; font-size: 13px; color: var(--cr_muted); }
+
+  .cr_card {
+    padding: 18px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background: var(--cr_surface);
+    border: 1px solid var(--cr_line);
+  }
+  .cr_card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .cr_card-ico {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: rgba(217, 242, 75, .12);
+    color: var(--cr_primary);
+  }
+  .cr_card-ico svg { width: 16px; height: 16px; stroke-width: 1.8; }
+  .cr_card-head h2 { font-size: 15px; }
+  .cr_card-head span { margin-left: auto; font-size: 11.5px; color: var(--cr_muted); }
+  .cr_card p { font-size: 13px; color: #a8a8b0; }
+
+  .cr_rows { display: grid; gap: 10px; margin-top: 4px; }
+  .cr_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .035);
+    font-size: 13px;
+    color: #c2c2c9;
+  }
+  .cr_row svg { width: 14px; height: 14px; color: var(--cr_primary); stroke-width: 1.8; }
+  .cr_row span:last-child { margin-left: auto; color: var(--cr_muted); font-size: 12px; }
+
+  /* ===== 底部固定导航 ===== */
+  .cr_tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(14, 14, 17, .94);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--cr_line);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .cr_tabbar-inner {
+    display: flex;
+    max-width: 430px;
+    margin: 0 auto;
+    height: var(--cr_navh);
+  }
+  .cr_tab {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    background: none;
+    color: var(--cr_muted);
+    font-family: inherit;
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+  .cr_tab-icon {
+    position: relative;
+    display: inline-flex;
+    transition: transform .2s ease;
+  }
+  .cr_tab-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.7;
+    transition: stroke-width .2s ease;
+  }
+  .cr_tab.cr_active { color: var(--cr_primary); }
+  .cr_tab.cr_active .cr_tab-icon { transform: translateY(-1px); }
+  .cr_tab.cr_active .cr_tab-icon svg { stroke-width: 2.3; }
+
+  /* 数字徽章 */
+  .cr_badge {
+    position: absolute;
+    top: -7px;
+    right: -13px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--cr_red);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 17px;
+    text-align: center;
+    box-shadow: 0 0 0 2px #0e0e11;
+  }
+  /* 红点 */
+  .cr_dot {
+    position: absolute;
+    top: -3px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cr_red);
+    box-shadow: 0 0 0 2px #0e0e11;
+  }
+  .cr_dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--cr_red);
+    animation: cr_pulse 1.8s ease-out infinite;
+  }
+  .cr_hidden { display: none !important; }
+
+  @keyframes cr_pulse {
+    0% { transform: scale(1); opacity: .6; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="cr_backhome" href="index.html">← 返回首页目录</a>
+<style>
+  /* cr_ 全站统一返回入口 */
+  .cr_backhome{position:fixed;top:14px;right:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:rgba(16,27,45,.92);color:#e2e8f0;font:700 13px/1 "Microsoft YaHei","PingFang SC",sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(16,27,45,.28);transition:transform .2s ease,background .2s ease}
+  .cr_backhome:hover{transform:translateY(-2px);background:#1d3f7a}
+</style>
+
+<div class="cr_phone">
+  <header class="cr_top">
+    <div class="cr_brand"><span class="cr_brand-mark"><i data-lucide="zap"></i></span>NOVA</div>
+    <span class="cr_top-note">SVG 图标 · 底部导航</span>
+  </header>
+
+  <main class="cr_content">
+    <div class="cr_hello">
+      <h1>晚上好，<b>付佳宁</b></h1>
+      <p>底部导航固定吸底，宽度随屏幕自适应。</p>
+    </div>
+
+    <section class="cr_card">
+      <div class="cr_card-head">
+        <span class="cr_card-ico"><i data-lucide="flame"></i></span>
+        <h2>今日推荐</h2>
+        <span>3 条</span>
+      </div>
+      <p>导航图标全部为内联 SVG，可单独控制描边粗细——选中时描边由 1.7 加粗到 2.3。</p>
+      <div class="cr_rows">
+        <div class="cr_row"><i data-lucide="book-open"></i><span>SVG 图标的渲染原理</span><span>05:20</span></div>
+        <div class="cr_row"><i data-lucide="box"></i><span>矢量与位图的边界</span><span>07:40</span></div>
+      </div>
+    </section>
+
+    <section class="cr_card">
+      <div class="cr_card-head">
+        <span class="cr_card-ico"><i data-lucide="activity"></i></span>
+        <h2>数据概览</h2>
+        <span>本周</span>
+      </div>
+      <p>「消息」右上角是数字徽章，「发现」右上角是带脉冲动画的红点。</p>
+      <div class="cr_rows">
+        <div class="cr_row"><i data-lucide="eye"></i><span>浏览次数</span><span>1,284</span></div>
+        <div class="cr_row"><i data-lucide="heart"></i><span>收藏次数</span><span>96</span></div>
+      </div>
+    </section>
+
+    <section class="cr_card">
+      <div class="cr_card-head">
+        <span class="cr_card-ico"><i data-lucide="lightbulb"></i></span>
+        <h2>交互提示</h2>
+        <span>可试</span>
+      </div>
+      <p>点击底部任意一项可切换选中态；点击「消息」「发现」会清除对应未读提示。</p>
+    </section>
+  </main>
+
+  <nav class="cr_tabbar" aria-label="底部导航">
+    <div class="cr_tabbar-inner">
+      <button class="cr_tab cr_active" type="button" data-tab="home">
+        <span class="cr_tab-icon"><i data-lucide="home"></i></span>
+        <span>首页</span>
+      </button>
+      <button class="cr_tab" type="button" data-tab="discover">
+        <span class="cr_tab-icon"><i data-lucide="compass"></i><span class="cr_dot"></span></span>
+        <span>发现</span>
+      </button>
+      <button class="cr_tab" type="button" data-tab="message">
+        <span class="cr_tab-icon"><i data-lucide="message-circle"></i><span class="cr_badge" id="cr_badgeMsg">9+</span></span>
+        <span>消息</span>
+      </button>
+      <button class="cr_tab" type="button" data-tab="me">
+        <span class="cr_tab-icon"><i data-lucide="user"></i></span>
+        <span>我的</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<script src="cdn/lucide/lucide.min.js"></script>
+<script>
+  /* cr_renderIcons：把所有 data-lucide 占位元素渲染为内联 SVG 图标 */
+  function cr_renderIcons() {
+    if (window.lucide && typeof lucide.createIcons === "function") {
+      lucide.createIcons();
+    }
+  }
+
+  /* cr_setActive：切换底部导航选中态，并清除对应项的未读提示 */
+  function cr_setActive(tabKey) {
+    document.querySelectorAll(".cr_tab").forEach(function (tab) {
+      tab.classList.toggle("cr_active", tab.dataset.tab === tabKey);
+    });
+    if (tabKey === "message") {
+      var badge = document.getElementById("cr_badgeMsg");
+      if (badge) badge.classList.add("cr_hidden");
+    }
+    if (tabKey === "discover") {
+      var dot = document.querySelector('[data-tab="discover"] .cr_dot');
+      if (dot) dot.classList.add("cr_hidden");
+    }
+  }
+
+  /* cr_bindTabs：给每个导航项绑定点击事件 */
+  function cr_bindTabs() {
+    document.querySelectorAll(".cr_tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        cr_setActive(tab.dataset.tab);
+      });
+    });
+  }
+
+  /* cr_boot：先渲染图标，再绑定导航交互 */
+  function cr_boot() {
+    cr_renderIcons();
+    cr_bindTabs();
+  }
+
+  document.addEventListener("DOMContentLoaded", cr_boot);
+</script>
+</body>
+</html>

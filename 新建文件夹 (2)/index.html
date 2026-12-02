@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>番茄书城 · 免费小说在线读</title>
+    <meta name="description" content="番茄书城：都市、玄幻、悬疑、言情、科幻、历史等题材的免费网络小说在线阅读。" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%85%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner container">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">🔥 今日热门 · 番茄书城</span>
+            <h1>把好故事，<em>读到最后一页</em></h1>
+            <p class="hero-desc">
+              都市、玄幻、悬疑、言情、科幻、历史……挑一本今晚就开始，全部章节免费试读。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#shelf">开始选书</a>
+              <a class="btn btn-ghost" id="hero-read" href="#shelf">随便看看</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong id="stat-novels">—</strong><span>在架作品</span></li>
+              <li><strong id="stat-chapters">—</strong><span>可读章节</span></li>
+              <li><strong id="stat-comments">—</strong><span>累计书评</span></li>
+            </ul>
+          </div>
+          <div id="spotlight">
+            <div class="spotlight">
+              <div class="skel skel-cover"></div>
+              <div class="spotlight-body">
+                <div class="skel skel-line" style="width:60%"></div>
+                <div class="skel skel-line" style="width:35%;margin-top:0"></div>
+                <div class="skel skel-line" style="width:100%;margin-top:14px"></div>
+                <div class="skel skel-line" style="width:85%;margin-top:0"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shelf container" id="shelf">
+        <div class="shelf-head">
+          <div>
+            <h2>全部作品</h2>
+            <p class="muted" id="result-hint">正在加载…</p>
+          </div>
+          <div class="shelf-controls">
+            <label class="search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.2-3.2" />
+              </svg>
+              <input id="search-input" type="search" placeholder="搜书名或作者" autocomplete="off" />
+            </label>
+            <select class="select" id="sort-select" aria-label="排序方式">
+              <option value="rating.desc">评分最高</option>
+              <option value="word_count.desc">字数最多</option>
+              <option value="created_at.desc">最新上架</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chips" id="category-chips"></div>
+        <div class="grid" id="novel-grid"></div>
+        <div class="pager" id="pager"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 番茄书城 · 高级网页设计课程作业</span>
+        <span>数据来源：Supabase PostgREST（匿名只读）</span>
+      </div>
+    </footer>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  作者：付佳宁
+  建立时间：2026-11-30
+  使用模型：DeepSeek-V4.1-Flash
+  功能名称：LINEA · Lucide SVG 线条图标艺术品牌页（inconfont-2.html）
+  说明：以 SVG 方式展示 Lucide 0.454，通过本地 cdn 目录的 lucide.min.js 渲染，不使用外部链接
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINEA · 线条的呼吸 · Lucide</title>
+<style>
+  /* cr_ LINEA 品牌页：墨黑底 + 酸黄强调 + 等宽标签 */
+  :root {
+    --cr_bg: #0a0a0c;
+    --cr_panel: #101014;
+    --cr_fg: #ececea;
+    --cr_muted: #8b8b93;
+    --cr_accent: #d9f24b;
+    --cr_line: rgba(236, 236, 234, .13);
+    --cr_mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+    --cr_sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background:
+      radial-gradient(ellipse at 78% 4%, rgba(217, 242, 75, .07), transparent 44%),
+      radial-gradient(ellipse at 8% 96%, rgba(217, 242, 75, .04), transparent 40%),
+      var(--cr_bg);
+    color: var(--cr_fg);
+    font-family: var(--cr_sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .cr_sheet {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 5vw, 62px) 88px;
+  }
+
+  /* 顶栏 */
+  .cr_topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 28px 0 18px;
+    border-bottom: 1px solid var(--cr_line);
+    font-family: var(--cr_mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--cr_muted);
+  }
+  .cr_logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cr_fg);
+    font-size: 13px;
+    letter-spacing: .38em;
+  }
+  .cr_dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cr_accent);
+    box-shadow: 0 0 14px rgba(217, 242, 75, .8);
+  }
+
+  /* 主视觉 */
+  .cr_hero { padding: clamp(60px, 12vw, 132px) 0 clamp(44px, 7vw, 74px); }
+  .cr_eyebrow {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid var(--cr_accent);
+    color: var(--cr_accent);
+    font-family: var(--cr_mono);
+    font-size: 10.5px;
+    letter-spacing: .24em;
+  }
+  .cr_title {
+    margin-top: 26px;
+    font-size: clamp(44px, 9.4vw, 104px);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -.035em;
+    animation: cr_in .75s cubic-bezier(.16, .84, .24, 1) both;
+  }
+  .cr_title span {
+    color: transparent;
+    -webkit-text-stroke: 1.4px var(--cr_accent);
+    text-stroke: 1.4px var(--cr_accent);
+  }
+  .cr_lede {
+    max-width: 50ch;
+    margin-top: 30px;
+    font-size: 15px;
+    color: #b9b9bf;
+    line-height: 2;
+  }
+  .cr_specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 38px;
+  }
+  .cr_spec {
+    padding: 9px 16px;
+    border: 1px solid var(--cr_line);
+    background: var(--cr_panel);
+    font-family: var(--cr_mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--cr_muted);
+  }
+  .cr_spec b { color: var(--cr_fg); font-weight: 500; }
+
+  /* 章节 */
+  .cr_chapter { margin-top: clamp(54px, 8vw, 84px); }
+  .cr_chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--cr_line);
+  }
+  .cr_num {
+    font-family: var(--cr_mono);
+    font-size: 12px;
+    color: var(--cr_accent);
+    letter-spacing: .18em;
+  }
+  .cr_chapter-head h2 {
+    font-size: clamp(20px, 2.8vw, 26px);
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .cr_chapter-head .cr_en {
+    font-family: var(--cr_mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--cr_muted);
+  }
+  .cr_count {
+    margin-left: auto;
+    font-family: var(--cr_mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: var(--cr_muted);
+  }
+
+  /* 图标网格 */
+  .cr_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    border-left: 1px solid var(--cr_line);
+    border-top: 1px solid var(--cr_line);
+  }
+  .cr_tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+    min-height: 126px;
+    padding: 20px 18px;
+    border-right: 1px solid var(--cr_line);
+    border-bottom: 1px solid var(--cr_line);
+    background: transparent;
+    transition: background .26s ease;
+  }
+  .cr_tile:hover { background: rgba(217, 242, 75, .07); }
+  .cr_tile .cr_icon {
+    display: inline-flex;
+    color: var(--cr_fg);
+    transition: color .26s ease, transform .26s ease;
+  }
+  .cr_tile .cr_icon svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.4;
+  }
+  .cr_tile:hover .cr_icon {
+    color: var(--cr_accent);
+    transform: translateY(-3px);
+  }
+  .cr_tile:hover .cr_icon svg { stroke-width: 1.9; }
+  .cr_tile figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    width: 100%;
+    font-family: var(--cr_mono);
+    font-size: 10.5px;
+    letter-spacing: .12em;
+    color: var(--cr_muted);
+  }
+  .cr_tile figcaption em {
+    font-style: normal;
+    color: rgba(236, 236, 234, .3);
+  }
+
+  /* 页脚 */
+  .cr_foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 76px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cr_line);
+    font-family: var(--cr_mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: var(--cr_muted);
+  }
+  .cr_foot a {
+    color: var(--cr_accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(217, 242, 75, .45);
+  }
+
+  @keyframes cr_in {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 560px) {
+    .cr_grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+    .cr_tile { min-height: 106px; padding: 16px 14px; }
+    .cr_tile .cr_icon svg { width: 22px; height: 22px; }
+    .cr_tile figcaption { font-size: 9.5px; }
+  }
+</style>
+</head>
+<body>
+<a class="cr_backhome" href="index.html">← 返回首页目录</a>
+<style>
+  /* cr_ 全站统一返回入口 */
+  .cr_backhome{position:fixed;top:14px;right:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:rgba(16,27,45,.92);color:#e2e8f0;font:700 13px/1 "Microsoft YaHei","PingFang SC",sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(16,27,45,.28);transition:transform .2s ease,background .2s ease}
+  .cr_backhome:hover{transform:translateY(-2px);background:#1d3f7a}
+</style>
+<div class="cr_sheet">
+
+  <header class="cr_topbar">
+    <span class="cr_logo"><span class="cr_dot"></span>LINEA</span>
+    <span>Icon Study · No.02</span>
+    <span>Lucide 0.454 / SVG</span>
+  </header>
+
+  <section class="cr_hero">
+    <span class="cr_eyebrow">SVG 描边 · 一条线的克制</span>
+    <h1 class="cr_title">线条的<br><span>呼吸</span></h1>
+    <p class="cr_lede">
+      与字体图标不同，这里的每个符号都是独立的矢量图形。线条可以被重新描边、
+      重新着色、重新组合——24×24 的画布里，留白与转折同样重要。
+    </p>
+    <div class="cr_specs">
+      <span class="cr_spec">渲染方式 <b>内联 SVG</b></span>
+      <span class="cr_spec">本地资源 <b>cdn/lucide</b></span>
+      <span class="cr_spec">图标总数 <b>24</b></span>
+      <span class="cr_spec">描边 <b>1.4 → 1.9</b></span>
+    </div>
+  </section>
+
+  <main>
+    <section class="cr_chapter">
+      <div class="cr_chapter-head">
+        <span class="cr_num">01</span>
+        <h2>几何</h2>
+        <span class="cr_en">Geometry</span>
+        <span class="cr_count">08</span>
+      </div>
+      <div class="cr_grid">
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="aperture"></i></span><figcaption>aperture<em>01</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="circle-dot"></i></span><figcaption>circle-dot<em>02</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="diamond"></i></span><figcaption>diamond<em>03</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="hexagon"></i></span><figcaption>hexagon<em>04</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="layers"></i></span><figcaption>layers<em>05</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="frame"></i></span><figcaption>frame<em>06</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="box"></i></span><figcaption>box<em>07</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="infinity"></i></span><figcaption>infinity<em>08</em></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cr_chapter">
+      <div class="cr_chapter-head">
+        <span class="cr_num">02</span>
+        <h2>自然</h2>
+        <span class="cr_en">Nature</span>
+        <span class="cr_count">08</span>
+      </div>
+      <div class="cr_grid">
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="leaf"></i></span><figcaption>leaf<em>01</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="mountain"></i></span><figcaption>mountain<em>02</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="moon"></i></span><figcaption>moon<em>03</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="sun"></i></span><figcaption>sun<em>04</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="star"></i></span><figcaption>star<em>05</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="waves"></i></span><figcaption>waves<em>06</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="sparkles"></i></span><figcaption>sparkles<em>07</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="feather"></i></span><figcaption>feather<em>08</em></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cr_chapter">
+      <div class="cr_chapter-head">
+        <span class="cr_num">03</span>
+        <h2>界面</h2>
+        <span class="cr_en">Interface</span>
+        <span class="cr_count">08</span>
+      </div>
+      <div class="cr_grid">
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="compass"></i></span><figcaption>compass<em>01</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="scan"></i></span><figcaption>scan<em>02</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="rocket"></i></span><figcaption>rocket<em>03</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="pen-tool"></i></span><figcaption>pen-tool<em>04</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="palette"></i></span><figcaption>palette<em>05</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="camera"></i></span><figcaption>camera<em>06</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="heart"></i></span><figcaption>heart<em>07</em></figcaption></figure>
+        <figure class="cr_tile"><span class="cr_icon"><i data-lucide="zap"></i></span><figcaption>zap<em>08</em></figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cr_foot">
+    <span>LINEA · Icon Study No.02</span>
+    <span>内联 SVG · 可任意重描边</span>
+    <a href="iconfont-1.html">← 返回 FORMA · Font Awesome</a>
+  </footer>
+
+</div>
+
+<script src="cdn/lucide/lucide.min.js"></script>
+<script>
+  /* cr_renderIcons：把页面中所有 data-lucide 占位元素渲染为内联 SVG 图标 */
+  function cr_renderIcons() {
+    if (window.lucide && typeof lucide.createIcons === "function") {
+      lucide.createIcons();
+    }
+  }
+
+  /* cr_boot：等 DOM 就绪后统一渲染，避免节点未生成导致图标缺失 */
+  function cr_boot() {
+    cr_renderIcons();
+  }
+
+  document.addEventListener("DOMContentLoaded", cr_boot);
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>阅读 · 番茄书城</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%85%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="read-progress" id="progress"></div>
+
+    <div class="reader-bar">
+      <div class="container reader-bar-inner">
+        <a class="back-link" id="back-link" href="index.html">‹ 返回详情</a>
+        <span class="reader-title" id="reader-title">正在加载…</span>
+        <div class="reader-tools">
+          <button class="tool-btn" data-size="small" title="小号字体">A-</button>
+          <button class="tool-btn" data-size="normal" title="默认字体">A</button>
+          <button class="tool-btn" data-size="large" title="大号字体">A+</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="reader">
+      <article class="reader-paper" id="reader-paper">
+        <div class="skel skel-line" style="width:52%;height:26px"></div>
+        <div class="skel skel-line" style="width:30%"></div>
+        <div style="margin-top:34px">
+          <div class="skel skel-line" style="width:100%"></div>
+          <div class="skel skel-line" style="width:96%;margin-top:12px"></div>
+          <div class="skel skel-line" style="width:88%;margin-top:12px"></div>
+          <div class="skel skel-line" style="width:93%;margin-top:12px"></div>
+        </div>
+      </article>
+    </main>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/read.js"></script>
+  </body>
+</html>

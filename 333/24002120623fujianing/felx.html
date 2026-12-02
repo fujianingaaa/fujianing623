@@ -1,29 +1,124 @@
-<body>
-<header class="page-header">
-<h2>Flex布局复习</h2>
-</header>
-<main class="page-main">
-<section class="case">
-<h2 class="case-title">案例一、导航布局</h2>
-<nav class="nav-bar">
-<a href="#" class="logo">MyWebsite</a>
-<!--快捷输入:ul>li*4(u1下面有4个1i)-->
-<ul class=nav-list">
-<li><a href="#">首页</a></li>
-<li><a href="#">关于</a></li>
-<li><a href="#">服务</a></li>
-<li><a href="#">联系</a></li>
-</ul>
-</nav>
-</section>
-<!-- 案例二、三等分布局-->
-<section class="case">
-<h2 class="case-title">案例二、三等分布局</h2>
-<div class="three-columns">
-<div class="column">第-列</div>
-<div class="column">第二列</div>
-<div class="column">第三列</div>
-</div>
-</section>
-</main>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  作者：付佳宁
+  建立时间：2026-11-30（统一视觉改版）
+  使用模型：DeepSeek-V4.1-Flash
+  功能名称：Flex 布局复习，含导航布局与三等分布局两个案例
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flex 复习 · 付佳宁</title>
+  <link rel="stylesheet" href="../../cr-theme.css">
+  <style>
+    /* cr_ 案例容器 */
+    .cr_case + .cr_case { margin-top: 16px; }
+    .cr_case h2 { margin-bottom: 14px; }
+
+    /* cr_ 案例一：导航布局 */
+    .cr_navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #101b2d, #1d3f7a);
+      color: #f8fafc;
+    }
+    .cr_logo { font-size: 16px; font-weight: 800; letter-spacing: .02em; }
+    .cr_navlist {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .cr_navlist a {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: #cbd8ee;
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+    .cr_navlist a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+    /* cr_ 案例二：三等分布局 */
+    .cr_columns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cr_column {
+      flex: 1 1 180px;
+      padding: 34px 12px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1f3b8a;
+      background: var(--cr_blue-soft);
+      border: 1px solid #dbe4ff;
+    }
+    .cr_column:nth-child(2) { background: var(--cr_teal-soft); color: #157b6a; border-color: #c8ece5; }
+    .cr_column:nth-child(3) { background: #fdf3e3; color: #9a6210; border-color: #f8e3bf; }
+
+    .cr_code {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #1d4ed8;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body class="cr_body">
+
+  <header class="cr_site-hero">
+    <div class="cr_site-hero-inner">
+      <div class="cr_site-top">
+        <div class="cr_site-brand"><span class="cr_site-mark">付</span>付佳宁课堂实践</div>
+        <a class="cr_site-back" href="../../index.html">返回首页目录 →</a>
+      </div>
+      <span class="cr_site-eyebrow">Flex Layout</span>
+      <h1>Flex 布局复习</h1>
+      <p class="cr_site-sub">用 <code>display: flex</code> 完成导航栏与三等分栏两个经典布局。</p>
+    </div>
+  </header>
+
+  <main class="cr_site-main">
+    <section class="cr_site-card cr_case">
+      <h2>案例一 · 导航布局</h2>
+      <nav class="cr_navbar">
+        <span class="cr_logo">MyWebsite</span>
+        <ul class="cr_navlist">
+          <li><a href="#">首页</a></li>
+          <li><a href="#">关于</a></li>
+          <li><a href="#">服务</a></li>
+          <li><a href="#">联系</a></li>
+        </ul>
+      </nav>
+      <p style="margin-top:14px">左侧 Logo 与右侧菜单各占一端，由 <span class="cr_code">justify-content: space-between</span> 拉开距离，窄屏时自动换行。</p>
+    </section>
+
+    <section class="cr_site-card cr_case">
+      <h2>案例二 · 三等分布局</h2>
+      <div class="cr_columns">
+        <div class="cr_column">第一列</div>
+        <div class="cr_column">第二列</div>
+        <div class="cr_column">第三列</div>
+      </div>
+      <p style="margin-top:14px">三列都设置 <span class="cr_code">flex: 1 1 180px</span>，剩余空间平均分配，宽度始终相等。</p>
+    </section>
+  </main>
+
+  <footer class="cr_site-foot">© 2026 付佳宁 · 高级网页设计</footer>
+
 </body>
+</html>

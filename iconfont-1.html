@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  作者：付佳宁
+  建立时间：2026-11-30
+  使用模型：DeepSeek-V4.1-Flash
+  功能名称：FORMA · Font Awesome 字体图标艺术品牌页（iconfont-1.html）
+  说明：以字体图标方式展示 Font Awesome 6.5.2，本地 cdn 目录加载，不使用外部链接
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA · 形状的秩序 · Font Awesome</title>
+<link rel="stylesheet" href="cdn/fontawesome/css/all.min.css">
+<style>
+  /* cr_ FORMA 品牌页：米白纸张 + 墨黑排版 + 砖红强调 */
+  :root {
+    --cr_paper: #f2ede4;
+    --cr_ink: #131110;
+    --cr_red: #b0523a;
+    --cr_muted: #6f6862;
+    --cr_line: rgba(19, 17, 16, .16);
+    --cr_serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    --cr_sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background:
+      radial-gradient(circle at 16% 8%, rgba(176, 82, 58, .07), transparent 42%),
+      radial-gradient(circle at 88% 92%, rgba(19, 17, 16, .06), transparent 46%),
+      var(--cr_paper);
+    color: var(--cr_ink);
+    font-family: var(--cr_sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 页面外框：细线层，营造画册装帧感 */
+  .cr_sheet {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 5vw, 64px) 90px;
+  }
+
+  /* 报头 */
+  .cr_masthead { padding-top: 34px; }
+  .cr_mast-rule {
+    height: 1px;
+    background: var(--cr_ink);
+    transform-origin: left;
+    animation: cr_draw .9s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  .cr_mast-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0 0;
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--cr_muted);
+  }
+  .cr_wordmark {
+    font-family: var(--cr_serif);
+    font-size: 15px;
+    letter-spacing: .5em;
+    color: var(--cr_ink);
+  }
+
+  /* 主视觉 */
+  .cr_hero { padding: clamp(56px, 11vw, 120px) 0 clamp(40px, 6vw, 64px); }
+  .cr_kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: .32em;
+    color: var(--cr_red);
+  }
+  .cr_kicker::before {
+    content: "";
+    width: 46px;
+    height: 1px;
+    background: var(--cr_red);
+  }
+  .cr_title {
+    margin-top: 26px;
+    font-family: var(--cr_serif);
+    font-size: clamp(46px, 10vw, 112px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: .01em;
+    animation: cr_rise .8s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  .cr_title em {
+    font-style: italic;
+    color: var(--cr_red);
+  }
+  .cr_lede {
+    max-width: 46ch;
+    margin-top: 30px;
+    font-size: 15px;
+    color: #453f3a;
+    line-height: 2;
+  }
+  .cr_hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 34px;
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cr_line);
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--cr_muted);
+  }
+
+  /* 章节 */
+  .cr_chapter { margin-top: clamp(52px, 8vw, 86px); }
+  .cr_chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--cr_ink);
+  }
+  .cr_num {
+    font-family: var(--cr_serif);
+    font-size: 13px;
+    letter-spacing: .2em;
+    color: var(--cr_red);
+  }
+  .cr_chapter-head h2 {
+    font-family: var(--cr_serif);
+    font-size: clamp(21px, 3vw, 28px);
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .cr_count {
+    margin-left: auto;
+    font-size: 11.5px;
+    letter-spacing: .18em;
+    color: var(--cr_muted);
+  }
+
+  /* 图标网格 */
+  .cr_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 1px;
+    background: var(--cr_line);
+    border-bottom: 1px solid var(--cr_line);
+  }
+  .cr_tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 132px;
+    padding: 20px 12px;
+    background: var(--cr_paper);
+    cursor: default;
+    transition: background .28s ease, color .28s ease, transform .28s ease;
+  }
+  .cr_tile i {
+    font-size: 26px;
+    line-height: 1;
+    transition: transform .28s ease;
+  }
+  .cr_tile figcaption {
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--cr_muted);
+    transition: color .28s ease;
+  }
+  .cr_tile:hover {
+    background: var(--cr_ink);
+    color: var(--cr_paper);
+  }
+  .cr_tile:hover i { transform: translateY(-3px) scale(1.08); }
+  .cr_tile:hover figcaption { color: rgba(242, 237, 228, .72); }
+
+  /* 页脚 */
+  .cr_foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 72px;
+    padding-top: 18px;
+    border-top: 1px solid var(--cr_ink);
+    font-size: 11.5px;
+    letter-spacing: .16em;
+    color: var(--cr_muted);
+  }
+  .cr_foot a {
+    color: var(--cr_ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--cr_red);
+  }
+
+  @keyframes cr_draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes cr_rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 560px) {
+    .cr_grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+    .cr_tile { min-height: 108px; }
+    .cr_tile i { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<a class="cr_backhome" href="index.html">← 返回首页目录</a>
+<style>
+  /* cr_ 全站统一返回入口 */
+  .cr_backhome{position:fixed;top:14px;right:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:rgba(16,27,45,.92);color:#e2e8f0;font:700 13px/1 "Microsoft YaHei","PingFang SC",sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(16,27,45,.28);transition:transform .2s ease,background .2s ease}
+  .cr_backhome:hover{transform:translateY(-2px);background:#1d3f7a}
+</style>
+<div class="cr_sheet">
+
+  <header class="cr_masthead">
+    <div class="cr_mast-rule"></div>
+    <div class="cr_mast-row">
+      <span class="cr_wordmark">FORMA</span>
+      <span>Icon Atlas · Vol.01</span>
+      <span>Font Awesome 6.5.2</span>
+    </div>
+  </header>
+
+  <section class="cr_hero">
+    <p class="cr_kicker">字体图标 · 以字形承载符号</p>
+    <h1 class="cr_title">形状的<br><em>秩序</em></h1>
+    <p class="cr_lede">
+      同一套字体文件里，藏着几百个可缩放的符号。它们不是图片，而是字形——
+      改变字号，笔画随之呼吸；改变颜色，只需一行 CSS。本页所有图标均由本地
+      Font Awesome 字体渲染，一次加载，处处清晰。
+    </p>
+    <div class="cr_hero-meta">
+      <span>渲染方式 / 字体字形</span>
+      <span>本地资源 / cdn/fontawesome</span>
+      <span>共 32 枚</span>
+    </div>
+  </section>
+
+  <main>
+    <section class="cr_chapter">
+      <div class="cr_chapter-head">
+        <span class="cr_num">01</span>
+        <h2>Solid · 实心笔画</h2>
+        <span class="cr_count">16 枚</span>
+      </div>
+      <div class="cr_grid">
+        <figure class="cr_tile"><i class="fa-solid fa-star"></i><figcaption>star</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-heart"></i><figcaption>heart</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-camera"></i><figcaption>camera</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-compass"></i><figcaption>compass</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-feather"></i><figcaption>feather</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-palette"></i><figcaption>palette</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-scissors"></i><figcaption>scissors</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-book-open"></i><figcaption>book</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-pen-nib"></i><figcaption>pen-nib</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-shapes"></i><figcaption>shapes</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-layer-group"></i><figcaption>layers</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-wand-magic-sparkles"></i><figcaption>magic</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-eye"></i><figcaption>eye</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-gem"></i><figcaption>gem</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-paper-plane"></i><figcaption>plane</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-solid fa-sun"></i><figcaption>sun</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cr_chapter">
+      <div class="cr_chapter-head">
+        <span class="cr_num">02</span>
+        <h2>Regular · 细线笔画</h2>
+        <span class="cr_count">8 枚</span>
+      </div>
+      <div class="cr_grid">
+        <figure class="cr_tile"><i class="fa-regular fa-star"></i><figcaption>star</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-regular fa-heart"></i><figcaption>heart</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-regular fa-bookmark"></i><figcaption>bookmark</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-regular fa-envelope"></i><figcaption>mail</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-regular fa-comment"></i><figcaption>comment</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-regular fa-calendar"></i><figcaption>calendar</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-regular fa-clock"></i><figcaption>clock</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-regular fa-image"></i><figcaption>image</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cr_chapter">
+      <div class="cr_chapter-head">
+        <span class="cr_num">03</span>
+        <h2>Brands · 品牌符号</h2>
+        <span class="cr_count">8 枚</span>
+      </div>
+      <div class="cr_grid">
+        <figure class="cr_tile"><i class="fa-brands fa-figma"></i><figcaption>figma</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-brands fa-github"></i><figcaption>github</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-brands fa-instagram"></i><figcaption>instagram</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-brands fa-behance"></i><figcaption>behance</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-brands fa-dribbble"></i><figcaption>dribbble</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-brands fa-x-twitter"></i><figcaption>x-twitter</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-brands fa-youtube"></i><figcaption>youtube</figcaption></figure>
+        <figure class="cr_tile"><i class="fa-brands fa-spotify"></i><figcaption>spotify</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cr_foot">
+    <span>FORMA · Icon Atlas Vol.01</span>
+    <span>字形渲染 · 可无损缩放</span>
+    <a href="inconfont-2.html">切换至 LINEA · Lucide SVG →</a>
+  </footer>
+
+</div>
+</body>
+</html>
